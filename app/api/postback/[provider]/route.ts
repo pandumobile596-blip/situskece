@@ -122,7 +122,7 @@ async function apply(
       };
     case "duplicate":
       // Acknowledge so the provider stops retrying, but nothing changed.
-      return { status: 200, body: "OK", processed: false, message: "duplicate — already handled" };
+      return { status: 200, body: "OK", processed: false, message: "duplicate, already handled" };
     case "unknown_user":
     case "unknown_tx":
     case "invalid_points":

@@ -40,7 +40,7 @@ export function CashoutForm({
           defaultValue={defaultEmail}
           disabled={!canCashOut}
         />
-        <p className="text-xs text-muted-foreground">Double-check it — PayPal payments can&apos;t be redirected once sent.</p>
+        <p className="text-xs text-muted-foreground">Check it twice. Once PayPal sends the money, we can&apos;t get it back.</p>
       </div>
 
       <div className="space-y-1.5">

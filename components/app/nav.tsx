@@ -28,8 +28,8 @@ export function SideNav({ isAdmin }: { isAdmin: boolean }) {
           href={href}
           aria-current={isActive(href) ? "page" : undefined}
           className={cn(
-            "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-muted hover:text-foreground",
-            isActive(href) && "bg-muted text-foreground",
+            "flex items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-foreground",
+            isActive(href) && "bg-primary text-white hover:bg-primary hover:text-white",
           )}
         >
           <Icon className="size-[18px]" aria-hidden />
@@ -56,11 +56,11 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-slate-500",
+                  "flex flex-col items-center gap-1 py-2 text-[11px] font-semibold text-slate-500",
                   active && "text-foreground",
                 )}
               >
-                <span className={cn("rounded-full px-4 py-1 transition-colors", active && "bg-slate-100")}>
+                <span className={cn("rounded-full px-5 py-1 transition-colors", active && "bg-mint text-mint-ink")}>
                   <Icon className="size-5" aria-hidden strokeWidth={active ? 2.25 : 1.75} />
                 </span>
                 {label}

@@ -24,16 +24,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const available = formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd));
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[232px_1fr]">
+    <div className="min-h-dvh md:grid md:grid-cols-[240px_1fr]">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-border bg-card px-3 py-5 md:flex">
-        <div className="px-2">
+        <div className="px-3">
           <Logo href="/earn" />
         </div>
-        <div className="mx-2 mt-6 rounded-lg border border-border px-3 py-2.5">
-          <p className="text-xs text-muted-foreground">Available</p>
-          <p className="num text-lg font-semibold text-money-strong">{available}</p>
-        </div>
+        <Link
+          href="/cashout"
+          className="mx-1 mt-6 flex items-center justify-between rounded-2xl bg-mint-soft px-4 py-3 transition-colors hover:bg-mint/30"
+        >
+          <span className="text-sm font-medium text-mint-ink/75">Balance</span>
+          <span className="num text-lg font-black text-mint-ink">{available}</span>
+        </Link>
         <div className="mt-5 flex-1">
           <SideNav isAdmin={profile.role === "admin"} />
         </div>
@@ -43,7 +46,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </p>
           <form action={signOut}>
             <button className="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-foreground">
-              <LogOut className="size-4" aria-hidden /> Sign out
+              <LogOut className="size-4" aria-hidden /> Log out
             </button>
           </form>
         </div>
@@ -59,7 +62,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 Admin
               </Link>
             )}
-            <Link href="/cashout" className="num rounded-full bg-money-soft px-3 py-1 text-sm font-semibold text-money-strong">
+            <Link href="/cashout" className="num rounded-full bg-mint px-3.5 py-1.5 text-sm font-black text-mint-ink">
               {available}
             </Link>
           </div>
@@ -68,8 +71,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {profile.is_flagged && (
           <div className="flex items-start gap-2 border-b border-amber-200 bg-pending-soft px-4 py-2.5 text-sm text-pending md:px-8">
             <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-            Your account is under a routine review. You can keep earning; new rewards stay in Pending until the review
-            is done.
+            We&apos;re taking a closer look at your account. You can keep earning. New points stay pending until
+            we&apos;re done, usually within a few days.
           </div>
         )}
 

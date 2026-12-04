@@ -7,9 +7,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: `${APP_NAME} — Turn spare minutes into PayPal cash`, template: `%s · ${APP_NAME}` },
-  description:
-    "Complete surveys and offers from vetted partners, watch every point land in your ledger, and cash out to PayPal from $5.",
+  title: { default: `${APP_NAME} · Get paid for surveys and games`, template: `%s · ${APP_NAME}` },
+  description: "Take surveys, play games and try apps for points. 100 points is $1. Cash out to PayPal from $5.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 };
 

@@ -34,7 +34,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
     <div>
       <PageHeader
         title="Activity"
-        description="Every change to your balance, in order. Nothing is ever edited — corrections show up as new lines."
+        description="Every point in and out, newest first. We never edit old lines. Fixes show up as new ones."
       />
 
       <Card className="divide-y divide-border">

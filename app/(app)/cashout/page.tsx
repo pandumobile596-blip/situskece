@@ -30,45 +30,49 @@ export default async function CashoutPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader title="Cash out" description="PayPal payouts are processed in batches within 24–72h." />
+      <PageHeader title="Cash out" description="Straight to PayPal. No fee from us." />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-        <Card>
-          <CardHeader>
-            <CardTitle>PayPal</CardTitle>
+        <Card className="rounded-3xl">
+          <CardHeader className="p-6 pb-0">
+            <CardTitle className="text-sm font-medium text-slate-500">You have</CardTitle>
             <CardDescription>
-              <span className="num">{formatPoints(profile.available_points)}</span> points available ·{" "}
-              <span className="num font-medium text-money-strong">
+              <span className="num block text-4xl font-black tracking-[-0.03em] text-foreground">
                 {formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd))}
               </span>
+              <span className="num">{formatPoints(profile.available_points)} points ready to cash out</span>
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-5 p-6">
             {inFlight && (
-              <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-pending-soft p-3 text-sm text-pending">
+              <div className="flex items-start gap-2.5 rounded-2xl bg-pending-soft p-4 text-sm text-pending">
                 <Clock3 className="mt-0.5 size-4 shrink-0" aria-hidden />
                 <p>
-                  <span className="num font-semibold">{formatUsd(inFlight.amount_usd)}</span> to {inFlight.paypal_email} is
-                  in the next batch. You can request another cashout once it&apos;s processed.
+                  <span className="num font-semibold">{formatUsd(inFlight.amount_usd)}</span> is on its way to{" "}
+                  {inFlight.paypal_email}. You can ask for the next one after it arrives.
                 </p>
               </div>
             )}
 
             {!reached && !inFlight && (
-              <div className="rounded-lg border border-border p-4">
+              <div className="rounded-2xl bg-slate-100 p-4">
                 <p className="num text-sm">
                   <span className="font-semibold">
                     {formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd))}
                   </span>
                   <span className="text-muted-foreground">
                     {" "}
-                    / {formatUsd(pointsToUsd(settings.minCashoutPoints, settings.pointsPerUsd))} to PayPal cashout
+                    of the {formatUsd(pointsToUsd(settings.minCashoutPoints, settings.pointsPerUsd))} minimum
                   </span>
                 </p>
-                <Progress className="mt-2.5" value={(profile.available_points / settings.minCashoutPoints) * 100} />
-                <p className="num mt-2 text-xs text-muted-foreground">
-                  {formatPoints(settings.minCashoutPoints - profile.available_points)} more points needed.
-                  {profile.pending_points > 0 && ` ${formatPoints(profile.pending_points)} are still verifying.`}
+                <Progress
+                  className="mt-2.5 bg-white"
+                  barClassName="bg-mint"
+                  value={(profile.available_points / settings.minCashoutPoints) * 100}
+                />
+                <p className="num mt-2 text-xs text-slate-600">
+                  {formatPoints(settings.minCashoutPoints - profile.available_points)} more points to go.
+                  {profile.pending_points > 0 && ` ${formatPoints(profile.pending_points)} pending points will help.`}
                 </p>
               </div>
             )}
@@ -83,29 +87,29 @@ export default async function CashoutPage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit">
-          <CardHeader>
+        <Card className="h-fit rounded-3xl">
+          <CardHeader className="p-6 pb-0">
             <CardTitle className="flex items-center gap-2">
-              <Info className="size-4 text-slate-500" aria-hidden /> Before you cash out
+              <Info className="size-4 text-slate-500" aria-hidden /> Good to know
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm text-slate-600">
+          <CardContent className="p-6">
+            <ul className="space-y-4 text-sm text-slate-600">
               <li>
-                <span className="font-medium text-foreground">No fee from us.</span> PayPal may apply its own currency
-                conversion if your account isn&apos;t in USD.
+                <span className="block font-semibold text-foreground">Arrives in 24 to 72 hours</span>
+                A person checks each request, then we send them in batches. Weekends can be slower.
               </li>
               <li>
-                <span className="font-medium text-foreground">Batches within 24–72h.</span> We review each request
-                and send payouts together, usually on business days.
+                <span className="block font-semibold text-foreground">We don&apos;t charge a fee</span>
+                PayPal might, if your account isn&apos;t in US dollars.
               </li>
               <li>
-                <span className="font-medium text-foreground">Points are locked</span> the moment you request. If a
-                cashout can&apos;t be sent, they&apos;re refunded to Available with a reason.
+                <span className="block font-semibold text-foreground">Something wrong? You get the points back</span>
+                If we can&apos;t send it, the points return to your balance and we tell you why.
               </li>
               <li>
-                <span className="font-medium text-foreground">One request at a time.</span> Keeps the queue fair and
-                easy to audit.
+                <span className="block font-semibold text-foreground">One cashout at a time</span>
+                You can ask for the next one once the current one is sent.
               </li>
             </ul>
           </CardContent>
@@ -113,10 +117,10 @@ export default async function CashoutPage() {
       </div>
 
       <section aria-labelledby="history-heading">
-        <h2 id="history-heading" className="text-lg font-semibold tracking-tight">
-          Cashout history
+        <h2 id="history-heading" className="text-2xl font-black tracking-[-0.03em]">
+          Past cashouts
         </h2>
-        <Card className="mt-3 overflow-hidden">
+        <Card className="mt-4 overflow-hidden rounded-3xl">
           {list.length === 0 ? (
             <p className="p-5 text-sm text-muted-foreground">No cashouts yet.</p>
           ) : (

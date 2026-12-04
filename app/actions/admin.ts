@@ -31,7 +31,7 @@ export async function markWithdrawalPaid(_: ActionState, formData: FormData): Pr
 export async function rejectWithdrawal(_: ActionState, formData: FormData): Promise<ActionState> {
   const { supabase } = await requireAdmin();
   const reason = String(formData.get("note") ?? "").trim().slice(0, 500);
-  if (!reason) return { ok: false, message: "Add a reason — the user will see it." };
+  if (!reason) return { ok: false, message: "Add a reason. The user will see it." };
   const { error } = await supabase.rpc("admin_reject_withdrawal", { p_withdrawal_id: id(formData), p_reason: reason });
   if (error) return { ok: false, message: error.message };
   revalidatePath("/admin");

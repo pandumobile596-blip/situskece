@@ -23,6 +23,6 @@ export async function requestCashout(_: ActionState, formData: FormData): Promis
   revalidatePath("/", "layout");
   return {
     ok: true,
-    message: `Requested ${formatUsd(w.amount_usd)} to ${w.paypal_email}. It goes out in the next PayPal batch, usually within 24–72h.`,
+    message: `Done. ${formatUsd(w.amount_usd)} is on its way to ${w.paypal_email}. Expect it within 24 to 72 hours.`,
   };
 }

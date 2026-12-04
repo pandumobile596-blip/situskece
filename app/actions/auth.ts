@@ -67,7 +67,7 @@ export async function sendMagicLink(_: ActionState, formData: FormData): Promise
     },
   });
   if (error) return { ok: false, message: error.message };
-  return { ok: true, message: `Check ${email} — we sent you a sign-in link. It expires in 1 hour.` };
+  return { ok: true, message: `Link sent to ${email}. Open it on this device. It works for 1 hour.` };
 }
 
 export async function signUp(_: ActionState, formData: FormData): Promise<ActionState> {

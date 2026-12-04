@@ -13,13 +13,13 @@ export function providerName(id: string) {
 }
 
 export const TX_LABELS: Record<TransactionType, string> = {
-  earn_pending: "Earned · verifying",
-  earn_available: "Earned",
-  release_pending: "Verified",
-  reversal: "Reversed by partner",
-  withdraw_lock: "Cashout requested",
-  withdraw_refund: "Cashout refunded",
-  referral_bonus: "Referral bonus",
+  earn_pending: "Task completed",
+  earn_available: "Task completed",
+  release_pending: "Points cleared",
+  reversal: "Taken back by partner",
+  withdraw_lock: "Cashout to PayPal",
+  withdraw_refund: "Cashout returned",
+  referral_bonus: "Friend bonus",
 };
 
 /** One plain-English line explaining what happened to the points. */
@@ -27,26 +27,26 @@ export function explainTransaction(tx: PointTransaction) {
   const p = providerName(tx.provider);
   switch (tx.type) {
     case "earn_pending":
-      if (tx.status === "reversed") return `${p} reported this task as reversed, so the points were removed.`;
-      if (tx.status === "completed") return `Completed on ${p}. Held for verification, now moved to Available.`;
-      return `Completed on ${p}. Held while the partner confirms it — this protects against reversals.`;
+      if (tx.status === "reversed") return `${p} cancelled this task later, so the points were removed.`;
+      if (tx.status === "completed") return `From ${p}. The waiting period is over and the points are yours.`;
+      return `From ${p}. These wait a couple of days in case the partner cancels the task. Then they're yours.`;
     case "earn_available":
       return tx.status === "reversed"
-        ? `${p} reversed this task after it was credited.`
-        : `Completed on ${p}. Small rewards go straight to Available.`;
+        ? `${p} cancelled this task after paying it.`
+        : `From ${p}. Small rewards skip the wait.`;
     case "release_pending":
-      return "Verification finished. Points moved from Pending to Available.";
+      return "Your pending points cleared. You can cash them out now.";
     case "reversal":
       return (tx.metadata?.shortfall as number) > 0
-        ? "The partner charged this task back. Part of it had already been cashed out, so the account is under review."
-        : "The partner charged this task back (e.g. duplicate account, VPN, or failed quality check).";
+        ? "The partner cancelled a task you'd already cashed out. We're reviewing the account."
+        : "The partner cancelled this task. Usually it's a failed quality check, a VPN, or a second account.";
     case "withdraw_lock":
-      return "Points locked for a PayPal cashout. They're refunded if the cashout is rejected.";
+      return "Set aside for your PayPal cashout. If we can't send it, you get the points back.";
     case "withdraw_refund":
       return tx.metadata?.reason
-        ? `Cashout was not sent: ${String(tx.metadata.reason)}. Points returned to Available.`
-        : "Cashout was not sent. Points returned to Available.";
+        ? `We couldn't send this cashout: ${String(tx.metadata.reason)} The points are back in your balance.`
+        : "We couldn't send this cashout. The points are back in your balance.";
     case "referral_bonus":
-      return "A friend you invited completed a task. Held for verification like any other reward.";
+      return "A friend you invited finished a task. Your bonus clears on the same schedule as theirs.";
   }
 }

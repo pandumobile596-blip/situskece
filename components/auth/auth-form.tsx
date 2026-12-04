@@ -16,11 +16,13 @@ export function AuthForm({
   next,
   refCode,
   linkError,
+  defaultEmail,
 }: {
   variant: "login" | "signup";
   next?: string;
   refCode?: string;
   linkError?: boolean;
+  defaultEmail?: string;
 }) {
   const [mode, setMode] = useState<Mode>("password");
   const passwordAction = variant === "login" ? signInWithPassword : signUp;
@@ -33,7 +35,7 @@ export function AuthForm({
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label="Sign-in method" className="grid grid-cols-2 rounded-lg bg-muted p-1 text-sm">
+      <div role="tablist" aria-label="Sign-in method" className="grid grid-cols-2 rounded-full bg-muted p-1 text-sm">
         {(
           [
             ["password", variant === "login" ? "Password" : "Email & password", KeyRound],
@@ -47,7 +49,7 @@ export function AuthForm({
             aria-selected={mode === m}
             onClick={() => setMode(m)}
             className={cn(
-              "flex items-center justify-center gap-1.5 rounded-md py-2 font-medium text-slate-500 transition-colors",
+              "flex items-center justify-center gap-1.5 rounded-full py-2 font-medium text-slate-500 transition-colors",
               mode === m && "bg-card text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.08)]",
             )}
           >
@@ -66,7 +68,15 @@ export function AuthForm({
 
         <div className="space-y-1.5">
           <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="you@example.com"
+            defaultValue={defaultEmail}
+          />
         </div>
 
         {mode === "password" && (

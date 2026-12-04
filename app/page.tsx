@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CircleDollarSign, ClipboardList, Clock3, ShieldCheck } from "lucide-react";
+import { ClipboardList, Eye, Gamepad2, Hourglass, Receipt, Smartphone, UserCheck } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { PayoutTicker } from "@/components/app/payout-ticker";
+import { HeroSignup } from "@/components/landing/hero-signup";
+import { PointsCalculator } from "@/components/landing/points-calculator";
 import { Button } from "@/components/ui/button";
 import { getAppSettings, getSession } from "@/lib/auth";
 import { APP_NAME } from "@/lib/config";
@@ -12,218 +14,305 @@ export const dynamic = "force-dynamic";
 
 export default async function LandingPage() {
   const [session, settings] = await Promise.all([getSession(), getAppSettings()]);
-  const min = formatUsd(pointsToUsd(settings.minCashoutPoints, settings.pointsPerUsd));
+  const min = formatUsd(pointsToUsd(settings.minCashoutPoints, settings.pointsPerUsd)).replace(".00", "");
+  const rate = `${formatPoints(settings.pointsPerUsd)} points = $1`;
+
+  const ways = [
+    {
+      icon: ClipboardList,
+      title: "Surveys",
+      body: "Answer questions about things you buy and use.",
+      time: "5 to 20 min",
+      pay: "50 to 300 pts",
+      note: "Some end early if you're not who they're looking for. Annoying, but normal.",
+    },
+    {
+      icon: Gamepad2,
+      title: "Games",
+      body: "Install a game and reach the level the task asks for.",
+      time: "A few days",
+      pay: "500 to 5,000+ pts",
+      note: "Pays the most, takes the longest. Only pick games you'd actually play.",
+    },
+    {
+      icon: Smartphone,
+      title: "Apps & trials",
+      body: "Sign up for an app or service and use it once.",
+      time: "5 to 30 min",
+      pay: "100 to 2,000 pts",
+      note: "Read the requirements first. Most only count new accounts.",
+    },
+  ];
 
   const faqs = [
     {
-      q: "Where does the money come from?",
-      a: `Market-research firms and app publishers pay our partners (like CPX Research and BitLabs) for genuine responses and new users. The partner pays us, and we pass the reward on to you as points. ${formatPoints(settings.pointsPerUsd)} points always equal $1.00.`,
+      q: "Is this legit?",
+      a: `Yes, but it's not magic. Our partners (CPX Research and BitLabs) pay us when you finish a task, and we pass most of it to you as points. ${rate}, always. You cash out to PayPal from ${min}.`,
     },
     {
-      q: "Why are some points “Pending”?",
-      a: `Partners can reverse a task for a few days after it's reported — for example if a survey response fails a quality check. New rewards verify for about ${settings.pendingHoldHours} hours before they become available, so your Available balance is money you can actually cash out.`,
+      q: "Why are my points “pending”?",
+      a: `A partner can cancel a task for a few days after reporting it, usually because a survey answer failed a quality check. So new points wait about ${settings.pendingHoldHours} hours before you can cash them out. After that they're yours.`,
     },
     {
-      q: "How and when do I get paid?",
-      a: `Once you have ${min} available, request a cashout to your PayPal email. We send payouts in batches, usually within 24–72 hours. We don't charge a fee.`,
+      q: "How long does a PayPal cashout take?",
+      a: "We send payouts in batches, usually within 24 to 72 hours. We don't charge a fee. PayPal might, if your account is in a currency other than USD.",
     },
     {
-      q: "Why did a survey end after a few questions?",
-      a: "Surveys look for specific groups of people. If you're not in the group they need, the survey ends early (a “screen-out”). It's normal and isn't a mark against your account.",
+      q: "A survey kicked me out after two minutes. Did I do something wrong?",
+      a: "No. Surveys look for specific groups of people, and if you're not in the group they end early. It happens to everyone and doesn't count against you.",
     },
     {
-      q: "What gets an account closed?",
-      a: "Multiple accounts, VPNs or proxies, automated tools, and random or inconsistent survey answers. Partners detect these and reverse the rewards, and we may decline cashouts linked to them.",
+      q: "What gets an account banned?",
+      a: "More than one account per person, VPNs, bots, and clicking random answers. Partners catch this and take the points back, and we won't pay out on them.",
     },
   ];
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-dvh bg-background">
       <header className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
-        <nav className="flex items-center gap-2">
+        <nav className="flex items-center gap-1.5">
           {session ? (
-            <Button asChild>
-              <Link href="/earn">
-                Open dashboard <ArrowRight />
-              </Link>
+            <Button asChild variant="money">
+              <Link href="/earn">Open dashboard</Link>
             </Button>
           ) : (
             <>
               <Button asChild variant="ghost">
-                <Link href="/login">Sign in</Link>
+                <Link href="/login">Log in</Link>
               </Button>
               <Button asChild>
-                <Link href="/signup">Create account</Link>
+                <Link href="/signup">Sign up</Link>
               </Button>
             </>
           )}
         </nav>
       </header>
 
-      <PayoutTicker />
-
-      {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+      {/* ── Hero: understood in 3 seconds ── */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-slate-600">
-            <BadgeCheck className="size-3.5 text-money" aria-hidden />
+          <p className="inline-flex items-center gap-2 rounded-full bg-mint-soft px-3 py-1 text-sm font-semibold text-mint-ink">
+            <span className="size-1.5 rounded-full bg-money" aria-hidden />
             PayPal cashouts from {min}
           </p>
-          <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl">
-            Turn spare minutes into PayPal cash.
+          <h1 className="mt-5 text-[2.9rem] font-black leading-[0.98] tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+            Get paid for surveys and games.
           </h1>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
-            Answer surveys and try apps from vetted research partners. Every point is logged in a ledger you can
-            check, and cashouts go out to PayPal in batches.
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-600">
+            Every task shows what it pays before you start. Finish it, the points land in your account, and you cash
+            out to PayPal once you have {min}.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" variant="money">
-              <Link href={session ? "/earn" : "/signup"}>
-                {session ? "Go to your dashboard" : "Start earning — it's free"}
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#how-it-works">See how it works</a>
-            </Button>
+          <div className="mt-8">
+            {session ? (
+              <Button asChild variant="money" size="xl">
+                <Link href="/earn">Go to your tasks</Link>
+              </Button>
+            ) : (
+              <HeroSignup />
+            )}
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">
-            No card required. {formatPoints(settings.pointsPerUsd)} points = $1.00.
-          </p>
+          <p className="mt-4 text-sm text-slate-500">Free to join. 18+ only. No card needed.</p>
         </div>
 
-        {/* A plain "statement" card instead of an illustration */}
-        <div className="relative mx-auto w-full max-w-sm">
-          <div className="rounded-2xl border border-border bg-card shadow-[0_1px_0_#E5E7EB,0_12px_32px_-12px_rgba(15,23,42,0.18)]">
-            <div className="border-b border-border p-5">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Example balance</p>
-              <p className="num mt-2 text-4xl font-semibold tracking-tight text-money-strong">$3.50</p>
-              <div className="mt-4 h-2.5 rounded-full bg-slate-100">
-                <div className="h-full w-[70%] rounded-full bg-money" />
+        {/* What the product looks like, not an illustration */}
+        <div className="relative mx-auto w-full max-w-[340px]" aria-label="Example of the dashboard">
+          <div className="rounded-[2.2rem] border border-slate-200 bg-slate-100 p-2.5 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)]">
+            <div className="overflow-hidden rounded-[1.8rem] bg-background">
+              <div className="m-2.5 rounded-[1.4rem] bg-primary p-5 text-white">
+                <p className="text-xs font-medium text-slate-400">Available</p>
+                <p className="num mt-1 text-4xl font-bold tracking-tight">$3.50</p>
+                <div className="mt-4 h-2 rounded-full bg-white/15">
+                  <div className="h-full w-[70%] rounded-full bg-mint" />
+                </div>
+                <p className="num mt-2 text-xs text-slate-400">$1.50 more to cash out</p>
               </div>
-              <p className="num mt-2 text-xs text-muted-foreground">$3.50 / $5.00 to PayPal cashout</p>
+              <ul className="space-y-2 px-2.5 pb-3">
+                {[
+                  { t: "Shopping habits survey", m: "12 min", p: "+120", tag: "Survey" },
+                  { t: "Reach level 10 in a puzzle game", m: "2 to 3 days", p: "+900", tag: "Game" },
+                  { t: "Quick poll", m: "2 min", p: "+20", tag: "Survey" },
+                ].map((r) => (
+                  <li key={r.t} className="flex items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 ring-1 ring-border">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold">{r.t}</p>
+                      <p className="text-xs text-slate-500">
+                        {r.tag} · {r.m}
+                      </p>
+                    </div>
+                    <span className="num shrink-0 rounded-full bg-mint-soft px-2.5 py-1 text-sm font-bold text-mint-ink">{r.p}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="divide-y divide-border text-sm">
-              {[
-                { t: "Consumer habits survey", s: "Verifying — clears in ~48h", p: "+120", pending: true },
-                { t: "Grocery app, reach level 5", s: "Verified", p: "+230", pending: false },
-                { t: "Quick poll · 2 min", s: "Verified", p: "+20", pending: false },
-              ].map((r) => (
-                <li key={r.t} className="flex items-center justify-between gap-3 px-5 py-3.5">
-                  <div>
-                    <p className="font-medium">{r.t}</p>
-                    <p className={r.pending ? "text-xs text-pending" : "text-xs text-muted-foreground"}>{r.s}</p>
-                  </div>
-                  <span className={`num font-semibold ${r.pending ? "text-slate-500" : "text-money-strong"}`}>{r.p}</span>
-                </li>
-              ))}
+          </div>
+          <p className="mt-3 text-center text-xs text-slate-400">Example dashboard</p>
+        </div>
+      </section>
+
+      <PayoutTicker />
+
+      {/* ── Ways to earn ── */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="max-w-xl text-4xl font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">Pick how you want to earn.</h2>
+        <p className="mt-4 max-w-lg text-lg text-slate-600">Three kinds of tasks. Here&apos;s what each one is really like.</p>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {ways.map((w) => (
+            <article key={w.title} className="flex flex-col rounded-3xl border border-border bg-card p-6">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-white">
+                <w.icon className="size-6" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-xl font-bold tracking-tight">{w.title}</h3>
+              <p className="mt-1.5 text-slate-600">{w.body}</p>
+              <dl className="mt-5 grid grid-cols-2 gap-2 text-sm">
+                <div className="rounded-2xl bg-slate-100 px-3 py-2.5">
+                  <dt className="text-xs text-slate-500">Takes</dt>
+                  <dd className="num font-semibold">{w.time}</dd>
+                </div>
+                <div className="rounded-2xl bg-mint-soft px-3 py-2.5">
+                  <dt className="text-xs text-mint-ink/70">Usually pays</dt>
+                  <dd className="num font-semibold text-mint-ink">{w.pay}</dd>
+                </div>
+              </dl>
+              <p className="mt-4 text-sm text-slate-500">{w.note}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Calculator ── */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">Know exactly what you&apos;ll get.</h2>
+            <p className="mt-4 max-w-md text-lg text-slate-600">
+              Points don&apos;t expire and their value never changes. {rate}. Type a number and see.
+            </p>
+            <ul className="mt-8 space-y-3 text-slate-700">
+              <li className="flex gap-3">
+                <span className="num font-bold text-slate-400">01</span> Finish a task.
+              </li>
+              <li className="flex gap-3">
+                <span className="num font-bold text-slate-400">02</span> Points show up as pending, then become available
+                after ~{settings.pendingHoldHours}h.
+              </li>
+              <li className="flex gap-3">
+                <span className="num font-bold text-slate-400">03</span> At {min}, send them to your PayPal.
+              </li>
             </ul>
           </div>
+          <PointsCalculator pointsPerUsd={settings.pointsPerUsd} minPoints={settings.minCashoutPoints} />
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="border-y border-border bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight">How it works</h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+      {/* ── The honest part ── */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="max-w-2xl text-4xl font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">
+          Fair question: why would anyone pay you?
+        </h2>
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {[
+            {
+              t: "Companies pay to reach people.",
+              b: "Game studios and research firms spend a fortune on ads to find new players and opinions. Some of that budget goes to you instead.",
+            },
+            {
+              t: "We take a cut. You get the rest.",
+              b: "The partner pays us for each task you finish. We keep part of it. What's left is the reward you see on the task, before you start.",
+            },
+            {
+              t: "It won't replace your job.",
+              b: "Most people make a few dollars a week in spare time. Games can pay more if you stick with them. Anyone promising more is lying to you.",
+            },
+          ].map((x, i) => (
+            <div key={x.t} className="border-t-2 border-primary pt-5">
+              <p className="num text-sm font-bold text-slate-400">0{i + 1}</p>
+              <h3 className="mt-2 text-xl font-bold tracking-tight">{x.t}</h3>
+              <p className="mt-2 leading-relaxed text-slate-600">{x.b}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Trust ── */}
+      <section className="bg-primary text-white">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="max-w-xl text-4xl font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">
+            Built so nobody can cheat it. Including us.
+          </h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               {
-                icon: ClipboardList,
-                title: "Pick a task",
-                body: "Browse surveys and app offers. Each one shows the reward and a time estimate before you start.",
+                icon: Hourglass,
+                t: `Points wait ${settings.pendingHoldHours} hours`,
+                b: "Partners can cancel a task if they spot fraud. The wait means what's in your available balance is really yours.",
               },
               {
-                icon: Clock3,
-                title: "Points verify",
-                body: `Rewards land in Pending the moment the partner reports them, then move to Available after ~${settings.pendingHoldHours}h.`,
+                icon: Receipt,
+                t: "Every point has a receipt",
+                b: "Your activity page lists every point in and out, with the partner's transaction ID. Nothing gets edited quietly.",
               },
               {
-                icon: CircleDollarSign,
-                title: "Cash out to PayPal",
-                body: `From ${min}. Processed in batches within 24–72h, with no fee from us.`,
+                icon: UserCheck,
+                t: "A person checks each cashout",
+                b: "We look at every payout before it goes out, then send them through PayPal in batches.",
               },
-            ].map((s, i) => (
-              <li key={s.title} className="rounded-xl border border-border p-5">
-                <div className="flex items-center gap-3">
-                  <span className="num flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
-                    {i + 1}
-                  </span>
-                  <s.icon className="size-5 text-slate-500" aria-hidden />
-                </div>
-                <h3 className="mt-4 font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{s.body}</p>
-              </li>
+            ].map((x) => (
+              <div key={x.t} className="rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10">
+                <x.icon className="size-6 text-mint" aria-hidden />
+                <h3 className="mt-4 text-lg font-bold">{x.t}</h3>
+                <p className="mt-2 leading-relaxed text-slate-300">{x.b}</p>
+              </div>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Transparency */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">The numbers, upfront</h2>
-            <p className="mt-3 text-slate-600">
-              No mystery multipliers or expiring coins. Here&apos;s exactly how {APP_NAME} works.
-            </p>
-            <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-card text-sm">
-              {[
-                ["Point value", `${formatPoints(settings.pointsPerUsd)} points = $1.00`],
-                ["Minimum cashout", `${formatPoints(settings.minCashoutPoints)} points (${min})`],
-                ["Verification hold", `~${settings.pendingHoldHours} hours`],
-                ["Payout method", "PayPal"],
-                ["Payout timing", "Batches within 24–72h"],
-                ["Fees", "None from us"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 px-4 py-3">
-                  <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="num text-right font-medium">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-money" aria-hidden />
-              Rewards are credited by signed server-to-server callbacks from our partners — never by your browser.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Questions</h2>
-            <div className="mt-6 divide-y divide-border rounded-xl border border-border bg-card">
-              {faqs.map((f) => (
-                <details key={f.q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
-                    {f.q}
-                    <span className="text-slate-400 transition-transform group-open:rotate-45" aria-hidden>
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
-                </details>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6">
+      {/* ── FAQ ── */}
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <h2 className="text-4xl font-black leading-[1.02] tracking-[-0.03em] sm:text-5xl">Still not sure?</h2>
+          <p className="mt-4 text-lg text-slate-600">Good. Here are straight answers.</p>
+        </div>
+        <div className="divide-y divide-border border-y border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
+                {f.q}
+                <span
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl leading-none transition-transform group-open:rotate-45"
+                  aria-hidden
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-2xl leading-relaxed text-slate-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Final CTA ── */}
+      <section className="px-4 pb-16 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[2rem] bg-mint px-6 py-12 text-mint-ink sm:px-12 md:flex-row md:items-center">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Your first {min} is closer than you think.</h2>
-            <p className="mt-1 text-slate-600">Create an account in under a minute.</p>
+            <h2 className="text-3xl font-black leading-tight tracking-[-0.03em] sm:text-4xl">Your first {min} starts with one survey.</h2>
+            <p className="mt-2 text-lg text-mint-ink/75">Sign up takes about a minute.</p>
           </div>
-          <Button asChild size="lg" variant="money">
+          <Button asChild size="xl">
             <Link href={session ? "/earn" : "/signup"}>{session ? "Open dashboard" : "Create free account"}</Link>
           </Button>
         </div>
       </section>
 
-      <footer className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
+      <footer className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-border px-4 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between sm:px-6">
         <p>
-          © {new Date().getFullYear()} {APP_NAME}. Rewards are paid by third-party partners; availability varies by country.
+          © {new Date().getFullYear()} {APP_NAME}. Rewards come from third-party partners. What&apos;s available depends on
+          your country.
         </p>
-        <p>18+ only · One account per person</p>
+        <p className="flex items-center gap-1.5">
+          <Eye className="size-4" aria-hidden /> One account per person
+        </p>
       </footer>
     </div>
   );

@@ -1,16 +1,21 @@
 import "server-only";
 import { createHash } from "node:crypto";
 
-export type OfferCategory = "surveys" | "offers";
+export type OfferSection = "surveys" | "offers";
 
 export interface OfferwallPlacement {
   id: "cpx" | "bitlabs";
   name: string;
-  categories: OfferCategory[];
+  section: OfferSection;
+  /** Short line under the name on the tile. */
+  tagline: string;
+  /** What actually happens, shown before the user opens the wall. */
   blurb: string;
   typicalTime: string;
   typicalReward: string;
-  /** Env vars needed to render the wall. */
+  /** Tile colour + monogram, so tiles are recognisable without partner logos. */
+  tile: { bg: string; fg: string; mark: string };
+  /** Env vars needed to render the wall (shown to admins only). */
   requiredEnv: string[];
   /** Null when not configured. */
   url: string | null;
@@ -47,20 +52,24 @@ export function getOfferwalls(userId: string, email?: string): OfferwallPlacemen
     {
       id: "cpx",
       name: "CPX Research",
-      categories: ["surveys"],
-      blurb: "Short opinion surveys matched to your profile. Some end early if you don't fit — that's normal.",
-      typicalTime: "3–20 min",
-      typicalReward: "25–250 pts",
+      section: "surveys",
+      tagline: "Surveys",
+      blurb: "Short surveys matched to your profile. If one ends early, you just weren't the right fit. Try the next.",
+      typicalTime: "5 to 20 min",
+      typicalReward: "Up to 250 pts",
+      tile: { bg: "#0F172A", fg: "#3DDC97", mark: "CPX" },
       requiredEnv: ["NEXT_PUBLIC_CPX_APP_ID", "CPX_SECURE_HASH"],
       url: cpxUrl,
     },
     {
       id: "bitlabs",
       name: "BitLabs",
-      categories: ["surveys", "offers"],
-      blurb: "Surveys plus app and game offers. Offers pay when you reach the milestone listed on each task.",
-      typicalTime: "5 min – a few days",
-      typicalReward: "20–5,000 pts",
+      section: "offers",
+      tagline: "Games, apps & surveys",
+      blurb: "Play a game to a certain level or try an app. Each offer lists exactly what you need to do to get paid.",
+      typicalTime: "10 min to a few days",
+      typicalReward: "Up to 5,000 pts",
+      tile: { bg: "#E3FBEF", fg: "#052E1C", mark: "BL" },
       requiredEnv: ["NEXT_PUBLIC_BITLABS_UID"],
       url: bitlabsUrl,
     },

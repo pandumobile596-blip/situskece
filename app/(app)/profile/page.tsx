@@ -67,10 +67,9 @@ export default async function ProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Invite friends</CardTitle>
+          <CardTitle>Invite friends, get {settings.referralBonusPercent}% of what they earn</CardTitle>
           <CardDescription>
-            When someone signs up with your link, you get {settings.referralBonusPercent}% of the points they earn, on top
-            of their own rewards. Bonuses verify like any other reward.
+            Your bonus comes from us, not out of their points. They keep everything they earn.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -102,18 +101,18 @@ export default async function ProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Fair use</CardTitle>
+          <CardTitle>House rules</CardTitle>
           <CardDescription>
-            Our partners pay for real, attentive people. These rules keep rewards flowing for everyone.
+            Partners pay for real people paying attention. Break these and they take the points back.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6 text-sm sm:grid-cols-2">
           <ul className="space-y-2.5">
             {[
-              "One account per person and per household device",
-              "Use your real location and details",
-              "Read questions and answer consistently",
-              "Finish offers exactly as described (e.g. reach the stated level)",
+              "One account per person",
+              "Your real country and details",
+              "Read the questions and answer honestly",
+              "Do offers exactly as written, e.g. reach the level it asks for",
             ].map((t) => (
               <li key={t} className="flex gap-2">
                 <Check className="mt-0.5 size-4 shrink-0 text-money" aria-hidden /> {t}
@@ -122,10 +121,10 @@ export default async function ProfilePage() {
           </ul>
           <ul className="space-y-2.5">
             {[
-              "VPNs, proxies, emulators or automation tools",
-              "Speeding through or straight-lining surveys",
-              "Self-referrals or buying/selling accounts",
-              "Disputing completed tasks to re-earn them",
+              "VPNs, proxies, emulators or bots",
+              "Rushing surveys or picking the same answer every time",
+              "Referring yourself or selling accounts",
+              "Doing the same offer twice on a new account",
             ].map((t) => (
               <li key={t} className="flex gap-2 text-slate-600">
                 <Ban className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden /> {t}
@@ -133,9 +132,8 @@ export default async function ProfilePage() {
             ))}
           </ul>
           <p className="text-muted-foreground sm:col-span-2">
-            Partners can reverse rewards they find invalid, and those reversals show in your Activity. Accounts with
-            repeated reversals are reviewed, and cashouts linked to abuse may be declined with the points refunded or
-            removed.
+            If a partner cancels a task, you&apos;ll see it in Activity. A few cancellations happen to everyone. A lot of
+            them and we&apos;ll look at the account before paying out.
           </p>
         </CardContent>
       </Card>

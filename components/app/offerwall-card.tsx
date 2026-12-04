@@ -1,73 +1,55 @@
 import Link from "next/link";
-import { ArrowRight, Clock3, Coins, Settings2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Clock3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function OfferwallCard({
+/** Tile for one partner wall. The whole tile is the link. */
+export function OfferwallTile({
   id,
   name,
-  blurb,
-  categories,
+  tagline,
   typicalTime,
   typicalReward,
+  tile,
   ready,
-  active,
-  cat,
 }: {
   id: string;
   name: string;
-  blurb: string;
-  categories: string[];
+  tagline: string;
   typicalTime: string;
   typicalReward: string;
+  tile: { bg: string; fg: string; mark: string };
   ready: boolean;
-  active: boolean;
-  cat: string;
 }) {
   return (
-    <article
+    <Link
+      href={`/earn?wall=${id}`}
+      scroll={false}
       className={cn(
-        "flex flex-col rounded-xl border border-border bg-card p-5 transition-colors",
-        active && "border-slate-900 ring-1 ring-slate-900",
+        "group flex w-[220px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-border bg-card transition hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-18px_rgba(15,23,42,0.35)] sm:w-auto",
+        !ready && "border-dashed",
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="font-semibold">{name}</h3>
-          <p className="mt-0.5 text-xs capitalize text-muted-foreground">{categories.join(" · ")}</p>
-        </div>
-        {ready ? (
-          <Badge variant="money">Ready</Badge>
-        ) : (
-          <Badge variant="neutral">
-            <Settings2 aria-hidden /> Setup needed
-          </Badge>
+      <div className="relative flex h-32 items-center justify-center" style={{ background: tile.bg, color: tile.fg }}>
+        <span className="text-4xl font-black tracking-[-0.04em]">{tile.mark}</span>
+        <span className="num absolute bottom-3 left-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-mint-ink shadow-sm">
+          {typicalReward}
+        </span>
+        {!ready && (
+          <span className="absolute right-3 top-3 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+            Admin: setup needed
+          </span>
         )}
       </div>
-
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{blurb}</p>
-
-      <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
-        <div className="rounded-lg bg-muted px-3 py-2">
-          <dt className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Clock3 className="size-3" aria-hidden /> Typical time
-          </dt>
-          <dd className="num mt-0.5 font-medium">{typicalTime}</dd>
-        </div>
-        <div className="rounded-lg bg-muted px-3 py-2">
-          <dt className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Coins className="size-3" aria-hidden /> Reward
-          </dt>
-          <dd className="num mt-0.5 font-medium text-money-strong">{typicalReward}</dd>
-        </div>
-      </dl>
-
-      <Button asChild variant={active ? "default" : "outline"} className="mt-4 w-full">
-        <Link href={active ? `/earn?cat=${cat}` : `/earn?cat=${cat}&wall=${id}#wall`} scroll={!active}>
-          {active ? "Close" : ready ? "Open tasks" : "View setup"} {!active && <ArrowRight />}
-        </Link>
-      </Button>
-    </article>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="font-bold">{name}</p>
+        <p className="text-sm text-slate-500">{tagline}</p>
+        <p className="mt-3 flex items-center gap-1.5 text-xs text-slate-500">
+          <Clock3 className="size-3.5" aria-hidden /> {typicalTime}
+        </p>
+        <span className="mt-4 inline-flex h-9 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold transition-colors group-hover:bg-primary group-hover:text-white">
+          {ready ? "Open" : "See setup"}
+        </span>
+      </div>
+    </Link>
   );
 }

@@ -6,18 +6,18 @@ export function WithdrawalStatusBadge({ status }: { status: WithdrawalStatus }) 
   if (status === "paid")
     return (
       <Badge variant="money">
-        <CheckCircle2 aria-hidden /> Paid
+        <CheckCircle2 aria-hidden /> Sent
       </Badge>
     );
   if (status === "rejected")
     return (
       <Badge variant="danger">
-        <XCircle aria-hidden /> Rejected · refunded
+        <XCircle aria-hidden /> Not sent, refunded
       </Badge>
     );
   return (
     <Badge variant="pending">
-      <Clock3 aria-hidden /> In next batch
+      <Clock3 aria-hidden /> On its way
     </Badge>
   );
 }
@@ -26,18 +26,18 @@ export function TxStatusBadge({ status }: { status: TransactionStatus }) {
   if (status === "pending")
     return (
       <Badge variant="pending">
-        <Clock3 aria-hidden /> Verifying
+        <Clock3 aria-hidden /> Pending
       </Badge>
     );
   if (status === "reversed")
     return (
       <Badge variant="danger">
-        <RotateCcw aria-hidden /> Reversed
+        <RotateCcw aria-hidden /> Cancelled
       </Badge>
     );
   return (
     <Badge variant="neutral">
-      <CheckCircle2 aria-hidden /> Completed
+      <CheckCircle2 aria-hidden /> Done
     </Badge>
   );
 }
