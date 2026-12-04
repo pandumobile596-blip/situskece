@@ -33,11 +33,11 @@ export default async function CashoutPage() {
       <PageHeader title="Cash out" description="Straight to PayPal. No fee from us." />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-        <Card className="rounded-3xl">
+        <Card className="rounded-xl">
           <CardHeader className="p-6 pb-0">
             <CardTitle className="text-sm font-medium text-slate-500">You have</CardTitle>
             <CardDescription>
-              <span className="num block text-4xl font-black tracking-[-0.03em] text-foreground">
+              <span className="num block text-3xl font-semibold tracking-tight text-foreground">
                 {formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd))}
               </span>
               <span className="num">{formatPoints(profile.available_points)} points ready to cash out</span>
@@ -67,7 +67,7 @@ export default async function CashoutPage() {
                 </p>
                 <Progress
                   className="mt-2.5 bg-white"
-                  barClassName="bg-mint"
+                  barClassName="bg-brand"
                   value={(profile.available_points / settings.minCashoutPoints) * 100}
                 />
                 <p className="num mt-2 text-xs text-slate-600">
@@ -87,7 +87,7 @@ export default async function CashoutPage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit rounded-3xl">
+        <Card className="h-fit rounded-xl">
           <CardHeader className="p-6 pb-0">
             <CardTitle className="flex items-center gap-2">
               <Info className="size-4 text-slate-500" aria-hidden /> Good to know
@@ -117,10 +117,10 @@ export default async function CashoutPage() {
       </div>
 
       <section aria-labelledby="history-heading">
-        <h2 id="history-heading" className="text-2xl font-black tracking-[-0.03em]">
+        <h2 id="history-heading" className="text-lg font-semibold">
           Past cashouts
         </h2>
-        <Card className="mt-4 overflow-hidden rounded-3xl">
+        <Card className="mt-4 overflow-hidden rounded-xl">
           {list.length === 0 ? (
             <p className="p-5 text-sm text-muted-foreground">No cashouts yet.</p>
           ) : (

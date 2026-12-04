@@ -9,9 +9,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   return (
     <>
-      <h1 className="text-3xl font-black tracking-[-0.03em]">Welcome back</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
       <p className="mt-2 text-slate-600">Log in to see your points and pick up a task.</p>
-      <Card className="mt-6 rounded-3xl">
+      <Card className="mt-6 rounded-xl">
         <CardContent className="p-6">
           <AuthForm variant="login" next={sp.next} linkError={sp.error === "link"} />
         </CardContent>

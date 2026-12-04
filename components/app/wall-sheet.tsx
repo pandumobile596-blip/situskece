@@ -33,7 +33,7 @@ export function WallSheet({
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 md:items-center md:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <Link href={closeHref} scroll={false} className="absolute inset-0" aria-label="Close" tabIndex={-1} />
-      <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-card md:h-[90vh] md:max-w-5xl md:rounded-3xl">
+      <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-card md:h-[90vh] md:max-w-5xl md:rounded-xl">
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
           <p className="font-bold">{title}</p>
           <div className="flex items-center gap-1">

@@ -18,16 +18,16 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <h1 className="text-3xl font-black tracking-[-0.03em]">Create your account</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
       <p className="mt-2 text-slate-600">Free. Takes about a minute. Cash out to PayPal from $5.</p>
 
       {validRef && (
-        <p className="mt-4 flex items-center gap-2 rounded-2xl bg-mint-soft px-4 py-2.5 text-sm font-medium text-mint-ink">
+        <p className="mt-4 flex items-center gap-2 rounded-lg bg-brand-soft px-4 py-2.5 text-sm font-medium text-brand-ink">
           <Gift className="size-4" aria-hidden /> A friend invited you. Code <span className="font-mono font-bold">{validRef}</span>
         </p>
       )}
 
-      <Card className="mt-6 rounded-3xl">
+      <Card className="mt-6 rounded-xl">
         <CardContent className="p-6">
           <AuthForm variant="signup" refCode={validRef} next="/earn" defaultEmail={email} />
         </CardContent>

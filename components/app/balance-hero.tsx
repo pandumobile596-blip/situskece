@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Clock3, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn, formatEta, formatPoints, formatUsd, pointsToUsd } from "@/lib/utils";
+import { formatEta, formatPoints, formatUsd, pointsToUsd } from "@/lib/utils";
 
-/** Dark balance card: what you have, what's coming, how far to cashout. */
+/**
+ * Balance panel: two numbers with labels that explain themselves,
+ * and one bar answering "can I cash out yet?".
+ */
 export function BalanceHero({
   available,
   pending,
@@ -24,64 +26,57 @@ export function BalanceHero({
   const usd = (p: number) => formatUsd(pointsToUsd(p, pointsPerUsd));
   const reached = available >= minPoints;
   const pct = Math.min(100, (available / minPoints) * 100);
-  const withPendingPct = Math.min(100, ((available + pending) / minPoints) * 100);
 
   return (
-    <section aria-label="Your balance" className="rounded-[1.75rem] bg-primary p-5 text-white sm:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-slate-400">Available to cash out</p>
-          <p className="num mt-1 text-5xl font-black tracking-[-0.03em] sm:text-6xl">{usd(available)}</p>
-          <p className="num mt-1 text-sm text-slate-400">{formatPoints(available)} points</p>
+    <section aria-label="Your balance" className="rounded-xl border border-border bg-card">
+      <div className="grid grid-cols-2 divide-x divide-border">
+        <div className="p-4 sm:p-5">
+          <p className="text-sm text-slate-600">Ready to cash out</p>
+          <p className="num mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{usd(available)}</p>
+          <p className="num mt-0.5 text-sm text-slate-500">{formatPoints(available)} points</p>
         </div>
-        <div
-          className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold"
-          title="Days in a row you've opened the app"
-        >
-          <Flame className={cn("size-4", streak > 0 ? "text-orange-400" : "text-slate-500")} aria-hidden />
-          <span className="num">{streak}</span>
-          <span className="font-normal text-slate-400">day streak</span>
+        <div className="p-4 sm:p-5">
+          <p className="text-sm text-slate-600">Pending</p>
+          <p className="num mt-1 text-2xl font-semibold tracking-tight text-slate-500 sm:text-3xl">{usd(pending)}</p>
+          <p className="mt-0.5 text-sm text-slate-500">
+            {pending > 0 && nextReleaseAt
+              ? `Ready ${formatEta(nextReleaseAt)}`
+              : `New points wait ~${holdHours}h, then move left`}
+          </p>
         </div>
       </div>
 
-      {/* Progress to cashout */}
-      <div className="mt-6">
-        <div className="relative h-3 overflow-hidden rounded-full bg-white/12">
-          <div className="absolute inset-y-0 left-0 rounded-full bg-white/20" style={{ width: `${withPendingPct}%` }} />
+      <div className="flex flex-col gap-4 border-t border-border p-5 sm:flex-row sm:items-center">
+        <div className="flex-1">
+          <div className="num flex justify-between text-sm">
+            <span className="font-medium">
+              {reached ? "You can cash out" : `${usd(minPoints - available)} more to cash out`}
+            </span>
+            <span className="text-slate-500">
+              {usd(Math.min(available, minPoints))} / {usd(minPoints)}
+            </span>
+          </div>
           <div
-            className="absolute inset-y-0 left-0 rounded-full bg-mint transition-[width] duration-700"
-            style={{ width: `${pct}%` }}
+            className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
             role="progressbar"
             aria-valuenow={Math.round(pct)}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Progress to cashout"
-          />
+            aria-label="Progress to cashout minimum"
+          >
+            <div className="h-full rounded-full bg-brand transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
         </div>
-        <div className="num mt-2 flex justify-between text-sm">
-          <span className="text-slate-300">
-            {reached ? "You can cash out now" : `${usd(minPoints - available)} to go`}
-          </span>
-          <span className="text-slate-400">{usd(minPoints)} minimum</span>
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex items-center gap-2 text-sm text-slate-300">
-          <Clock3 className="size-4 text-amber-300" aria-hidden />
-          {pending > 0 ? (
-            <span>
-              <span className="num font-semibold text-white">{usd(pending)}</span> pending
-              {nextReleaseAt ? `, next part frees up ${formatEta(nextReleaseAt)}` : ""}
-            </span>
-          ) : (
-            <span>New points are held for ~{holdHours}h before you can cash out.</span>
-          )}
-        </p>
-        <Button asChild variant={reached ? "money" : "secondary"} className={cn(!reached && "bg-white/10 text-white hover:bg-white/15")}>
-          <Link href="/cashout">{reached ? "Cash out to PayPal" : "Cashout details"}</Link>
+        <Button asChild variant={reached ? "money" : "outline"} className="sm:w-40">
+          <Link href="/cashout">{reached ? "Cash out" : "How cashout works"}</Link>
         </Button>
       </div>
+
+      {streak > 1 && (
+        <p className="num border-t border-border px-5 py-2.5 text-sm text-slate-600">
+          You&apos;ve been here {streak} days in a row.
+        </p>
+      )}
     </section>
   );
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lightbulb } from "lucide-react";
 import { BalanceHero } from "@/components/app/balance-hero";
-import { OfferwallTile } from "@/components/app/offerwall-card";
+import { OfferwallRow } from "@/components/app/offerwall-card";
 import { WallSheet } from "@/components/app/wall-sheet";
 import { getAppSettings, requireSession } from "@/lib/auth";
 import { getOfferwalls, type OfferSection } from "@/lib/offerwalls";
@@ -13,8 +12,8 @@ import type { PointTransaction } from "@/lib/types";
 export const metadata: Metadata = { title: "Earn" };
 
 const SECTIONS: { id: OfferSection; title: string; hint: string }[] = [
-  { id: "surveys", title: "Surveys", hint: "Quick to finish. Points usually show up within minutes." },
-  { id: "offers", title: "Games & apps", hint: "Pay the most. Read what each offer asks before you install." },
+  { id: "surveys", title: "Surveys", hint: "quick, lower pay" },
+  { id: "offers", title: "Games & apps", hint: "slower, higher pay" },
 ];
 
 export default async function EarnPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -46,7 +45,8 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
   const isNew = (recent ?? []).length === 0;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
+      <h1 className="text-2xl font-semibold tracking-tight">Earn</h1>
       <BalanceHero
         available={profile.available_points}
         pending={profile.pending_points}
@@ -58,81 +58,89 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
       />
 
       {isNew && (
-        <div className="flex items-start gap-3 rounded-3xl bg-mint-soft p-5 text-mint-ink">
-          <Lightbulb className="mt-0.5 size-5 shrink-0" aria-hidden />
-          <div>
-            <p className="font-bold">New here? Start with a survey.</p>
-            <p className="mt-1 text-sm text-mint-ink/80">
-              Surveys pay less but land fast, so you can see how it works. Once you trust it, games are where the bigger
-              points are.
-            </p>
+        <div className="rounded-xl border border-brand-line bg-brand-soft px-5 py-4 text-sm">
+          <p className="font-semibold text-brand-ink">First time? Here&apos;s how it works.</p>
+          <ol className="mt-2 list-inside list-decimal space-y-0.5 text-slate-700">
+            <li>Open a partner below. Surveys are the quickest way to start.</li>
+            <li>Finish a task. Points show up here as pending, usually within minutes.</li>
+            <li>
+              After ~{settings.pendingHoldHours}h they&apos;re ready. At {formatPoints(settings.minCashoutPoints)} points you
+              can cash out to PayPal.
+            </li>
+          </ol>
+        </div>
+      )}
+
+      <section aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading" className="text-lg font-semibold">
+          Pick where to earn
+        </h2>
+
+        {walls.length === 0 ? (
+          <div className="mt-3 rounded-xl border border-dashed border-slate-300 bg-card p-8 text-center">
+            <p className="font-semibold">No tasks available right now</p>
+            <p className="mt-1 text-sm text-slate-600">We&apos;re still connecting partners. Check back soon.</p>
           </div>
-        </div>
-      )}
-
-      {walls.length === 0 && (
-        <div className="rounded-3xl border border-dashed border-slate-300 bg-card p-8 text-center">
-          <p className="text-lg font-bold">No tasks available right now</p>
-          <p className="mt-1 text-slate-600">We&apos;re setting up our partners. Check back soon.</p>
-        </div>
-      )}
-
-      {SECTIONS.map((s) => {
-        const items = walls.filter((w) => w.section === s.id);
-        if (items.length === 0) return null;
-        return (
-          <section key={s.id} aria-labelledby={`sec-${s.id}`}>
-            <h2 id={`sec-${s.id}`} className="text-2xl font-black tracking-[-0.03em]">
-              {s.title}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">{s.hint}</p>
-            {/* Swipeable row on phones, grid on larger screens */}
-            <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-              {items.map((w) => (
-                <OfferwallTile
-                  key={w.id}
-                  id={w.id}
-                  name={w.name}
-                  tagline={w.tagline}
-                  typicalTime={w.typicalTime}
-                  typicalReward={w.typicalReward}
-                  tile={w.tile}
-                  ready={Boolean(w.url)}
-                />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+        ) : (
+          <div className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+            {SECTIONS.map((s) => {
+              const items = walls.filter((w) => w.section === s.id);
+              if (items.length === 0) return null;
+              return (
+                <div key={s.id} className="border-b border-border last:border-0">
+                  <p className="bg-slate-50 px-4 py-2 text-xs font-medium uppercase tracking-wide text-slate-500 sm:px-5">
+                    {s.title} <span className="normal-case tracking-normal text-slate-400">· {s.hint}</span>
+                  </p>
+                  <ul className="divide-y divide-border">
+                    {items.map((w) => (
+                      <OfferwallRow
+                        key={w.id}
+                        id={w.id}
+                        name={w.name}
+                        blurb={w.blurb}
+                        typicalTime={w.typicalTime}
+                        typicalReward={w.typicalReward}
+                        tile={w.tile}
+                        ready={Boolean(w.url)}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       <section aria-labelledby="recent-heading">
         <div className="flex items-end justify-between">
-          <h2 id="recent-heading" className="text-2xl font-black tracking-[-0.03em]">
+          <h2 id="recent-heading" className="text-lg font-semibold">
             Latest points
           </h2>
-          <Link href="/activity" className="text-sm font-semibold text-slate-600 hover:text-foreground">
+          <Link href="/activity" className="text-sm font-medium text-slate-600 hover:text-foreground">
             See all
           </Link>
         </div>
-        <div className="mt-4 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
+        <div className="mt-3 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {isNew ? (
             <p className="p-5 text-sm text-slate-600">Nothing yet. Finish a task and it shows up here, usually within a few minutes.</p>
           ) : (
             (recent ?? []).map((tx) => (
-              <div key={tx.id} className="flex items-center justify-between gap-3 px-5 py-4">
+              <div key={tx.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold">{TX_LABELS[tx.type]}</p>
+                  <p className="truncate font-medium">{TX_LABELS[tx.type]}</p>
                   <p className="text-sm text-slate-500">
                     {providerName(tx.provider)} · {timeAgo(tx.created_at)}
+                    {tx.status === "pending" && " · pending"}
                   </p>
                 </div>
                 <span
                   className={cn(
-                    "num shrink-0 rounded-full px-3 py-1 text-sm font-bold",
-                    tx.status === "reversed" && "bg-red-50 text-red-700 line-through",
-                    tx.status !== "reversed" && tx.points < 0 && "bg-slate-100 text-slate-600",
-                    tx.status === "pending" && "bg-amber-50 text-amber-800",
-                    tx.status === "completed" && tx.points > 0 && "bg-mint-soft text-mint-ink",
+                    "num shrink-0 font-semibold",
+                    tx.status === "reversed" && "text-red-600 line-through",
+                    tx.status !== "reversed" && tx.points < 0 && "text-slate-500",
+                    tx.status === "pending" && "text-slate-500",
+                    tx.status === "completed" && tx.points > 0 && "text-brand",
                   )}
                 >
                   {tx.points > 0 ? "+" : "−"}

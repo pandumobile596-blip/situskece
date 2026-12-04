@@ -25,12 +25,13 @@
   --pending-soft: #fffbeb;
   --destructive: #dc2626;
   --destructive-soft: #fef2f2;
-  /* Bright accent for the one action that matters on a screen. Dark text on it (≈10:1). */
-  --mint: #3ddc97;
-  --mint-hover: #2fcb87;
-  --mint-ink: #052e1c;
-  --mint-soft: #e3fbef;
-  --radius: 0.75rem;
+  /* One green. White text on it is 5.5:1. */
+  --brand: #047857;
+  --brand-hover: #065f46;
+  --brand-ink: #065f46;
+  --brand-soft: #ecfdf5;
+  --brand-line: #a7f3d0;
+  --radius: 0.625rem;
 }
 
 @theme inline {
@@ -54,10 +55,11 @@
   --color-pending-soft: var(--pending-soft);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
-  --color-mint: var(--mint);
-  --color-mint-hover: var(--mint-hover);
-  --color-mint-ink: var(--mint-ink);
-  --color-mint-soft: var(--mint-soft);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

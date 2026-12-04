@@ -32,10 +32,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
         <Link
           href="/cashout"
-          className="mx-1 mt-6 flex items-center justify-between rounded-2xl bg-mint-soft px-4 py-3 transition-colors hover:bg-mint/30"
+          className="mx-1 mt-6 flex items-center justify-between rounded-lg bg-brand-soft px-4 py-3 transition-colors hover:bg-emerald-100"
         >
-          <span className="text-sm font-medium text-mint-ink/75">Balance</span>
-          <span className="num text-lg font-black text-mint-ink">{available}</span>
+          <span className="text-sm font-medium text-brand-ink/80">Balance</span>
+          <span className="num text-lg font-semibold text-brand-ink">{available}</span>
         </Link>
         <div className="mt-5 flex-1">
           <SideNav isAdmin={profile.role === "admin"} />
@@ -62,7 +62,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 Admin
               </Link>
             )}
-            <Link href="/cashout" className="num rounded-full bg-mint px-3.5 py-1.5 text-sm font-black text-mint-ink">
+            <Link href="/cashout" className="num rounded-lg bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-ink">
               {available}
             </Link>
           </div>
