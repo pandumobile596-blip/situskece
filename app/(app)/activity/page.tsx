@@ -9,7 +9,7 @@ import { TX_LABELS, explainTransaction, providerName } from "@/lib/ledger";
 import { cn, formatDateTime, formatEta, formatPoints } from "@/lib/utils";
 import type { PointTransaction } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Activity" };
+export const metadata: Metadata = { title: "History" };
 
 const PAGE_SIZE = 30;
 
@@ -33,11 +33,11 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <PageHeader
-        title="Activity"
+        title="History"
         description="Every point in and out, newest first. We never edit old lines. Fixes show up as new ones."
       />
 
-      <Card className="divide-y divide-border">
+      <Card className="divide-y divide-border overflow-hidden rounded-3xl border-0">
         {rows.length === 0 ? (
           <div className="p-6 text-sm text-muted-foreground">
             Your ledger is empty.{" "}
@@ -56,7 +56,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
                     {TX_LABELS[tx.type]}
                     <span className="font-normal text-muted-foreground"> · {providerName(tx.provider)}</span>
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{explainTransaction(tx)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{explainTransaction(tx)}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                     <TxStatusBadge status={tx.status} />
                     <time dateTime={tx.created_at}>{formatDateTime(tx.created_at)}</time>
@@ -70,11 +70,11 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
                 </div>
                 <p
                   className={cn(
-                    "num text-right font-semibold",
-                    !positive && "text-slate-500",
+                    "num text-right heading text-lg",
+                    !positive && "text-muted-foreground",
                     positive && tx.status === "completed" && "text-money-strong",
-                    positive && tx.status === "pending" && "text-slate-700",
-                    tx.status === "reversed" && "text-slate-400 line-through",
+                    positive && tx.status === "pending" && "text-muted-foreground",
+                    tx.status === "reversed" && "text-muted-foreground line-through",
                   )}
                 >
                   {positive ? "+" : "−"}

@@ -61,13 +61,13 @@ export function CashoutForm({
             name="points"
             inputMode="numeric"
             pattern="[0-9]*"
-            className="num pr-28 text-lg"
+            className="num heading h-14 pr-28 text-2xl"
             value={points}
             onChange={(e) => setPoints(e.target.value.replace(/[^0-9]/g, ""))}
             disabled={!canCashOut}
             aria-describedby="points-help"
           />
-          <span className="num pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm font-semibold text-money-strong">
+          <span className="num pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-bold text-money">
             = {formatUsd(pointsToUsd(n, pointsPerUsd))}
           </span>
         </div>
@@ -82,7 +82,7 @@ export function CashoutForm({
 
       <SubmitButton
         variant="money"
-        size="lg"
+        size="xl"
         className="w-full"
         disabled={!canCashOut || tooLow || tooHigh || n === 0 || state?.ok === true}
         pendingText="Locking points…"

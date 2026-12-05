@@ -67,7 +67,7 @@ export default async function ProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Invite friends, get {settings.referralBonusPercent}% of what they earn</CardTitle>
+          <CardTitle className="text-xl">Invite friends, get {settings.referralBonusPercent}% of what they earn</CardTitle>
           <CardDescription>
             Your bonus comes from us, not out of their points. They keep everything they earn.
           </CardDescription>
@@ -78,20 +78,20 @@ export default async function ProfilePage() {
               readOnly
               value={link}
               aria-label="Your referral link"
-              className="h-10 flex-1 truncate rounded-lg border border-border bg-muted px-3 font-mono text-sm"
+              className="h-12 flex-1 truncate rounded-full border border-border bg-raised px-5 font-mono text-sm"
             />
             <CopyButton value={link} label="Copy link" />
           </div>
           <div className="grid grid-cols-3 gap-2 text-sm">
-            <div className="rounded-lg bg-muted px-3 py-2.5">
+            <div className="rounded-2xl bg-raised px-4 py-3">
               <p className="text-xs text-muted-foreground">Your code</p>
               <p className="mt-0.5 font-mono font-semibold">{profile.referral_code}</p>
             </div>
-            <div className="rounded-lg bg-muted px-3 py-2.5">
+            <div className="rounded-2xl bg-raised px-4 py-3">
               <p className="text-xs text-muted-foreground">Friends joined</p>
               <p className="num mt-0.5 font-semibold">{Number(referralCount ?? 0)}</p>
             </div>
-            <div className="rounded-lg bg-muted px-3 py-2.5">
+            <div className="rounded-2xl bg-raised px-4 py-3">
               <p className="text-xs text-muted-foreground">Bonus earned</p>
               <p className="num mt-0.5 font-semibold text-money-strong">{formatPoints(referralEarned)} pts</p>
             </div>
@@ -126,7 +126,7 @@ export default async function ProfilePage() {
               "Referring yourself or selling accounts",
               "Doing the same offer twice on a new account",
             ].map((t) => (
-              <li key={t} className="flex gap-2 text-slate-600">
+              <li key={t} className="flex gap-2 text-muted-foreground">
                 <Ban className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden /> {t}
               </li>
             ))}

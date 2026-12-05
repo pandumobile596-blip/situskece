@@ -19,7 +19,7 @@ export function Progress({
       aria-valuemax={100}
       aria-valuenow={Math.round(pct)}
       aria-label={label}
-      className={cn("h-3 w-full overflow-hidden rounded-full bg-slate-100", className)}
+      className={cn("h-3 w-full overflow-hidden rounded-full bg-muted", className)}
     >
       <div
         className={cn("h-full rounded-full bg-money transition-[width] duration-700 ease-out", barClassName)}

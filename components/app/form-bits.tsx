@@ -23,8 +23,8 @@ export function FormMessage({ state, className }: { state: ActionState; classNam
     <p
       role={state.ok ? "status" : "alert"}
       className={cn(
-        "rounded-lg border px-3 py-2 text-sm",
-        state.ok ? "border-emerald-200 bg-money-soft text-money-strong" : "border-red-200 bg-destructive-soft text-destructive",
+        "rounded-xl border px-3.5 py-2.5 text-sm",
+        state.ok ? "border-transparent bg-money-soft text-money" : "border-transparent bg-destructive-soft text-destructive",
         className,
       )}
     >

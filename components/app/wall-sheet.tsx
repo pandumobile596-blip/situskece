@@ -31,7 +31,7 @@ export function WallSheet({
   }, [router, closeHref]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 md:items-center md:p-6" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center md:p-6" role="dialog" aria-modal="true" aria-label={title}>
       <Link href={closeHref} scroll={false} className="absolute inset-0" aria-label="Close" tabIndex={-1} />
       <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-card md:h-[90vh] md:max-w-5xl md:rounded-xl">
         <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
@@ -42,7 +42,7 @@ export function WallSheet({
                 href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted sm:inline-flex"
               >
                 New tab <ExternalLink className="size-3.5" aria-hidden />
               </a>
@@ -50,7 +50,7 @@ export function WallSheet({
             <Link
               href={closeHref}
               scroll={false}
-              className="flex size-9 items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200"
+              className="flex size-9 items-center justify-center rounded-full bg-muted hover:bg-raised"
               aria-label="Close"
             >
               <X className="size-5" aria-hidden />

@@ -49,8 +49,8 @@ export function AuthForm({
             aria-selected={mode === m}
             onClick={() => setMode(m)}
             className={cn(
-              "flex items-center justify-center gap-1.5 rounded-full py-2 font-medium text-slate-500 transition-colors",
-              mode === m && "bg-card text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.08)]",
+              "flex items-center justify-center gap-1.5 rounded-full py-2.5 font-semibold text-muted-foreground transition-colors",
+              mode === m && "bg-card text-foreground shadow-sm",
             )}
           >
             <Icon className="size-4" aria-hidden /> {label}
@@ -102,11 +102,11 @@ export function AuthForm({
         )}
 
         {variant === "signup" && (
-          <label className="flex items-start gap-2.5 text-sm text-slate-600">
-            <input type="checkbox" name="terms" required className="mt-0.5 size-4 rounded border-slate-300 accent-slate-900" />
+          <label className="flex items-start gap-2.5 text-sm text-muted-foreground">
+            <input type="checkbox" name="terms" required className="mt-0.5 size-4 rounded border-input accent-[#b5f06a]" />
             <span>
               I&apos;m 18 or older and will use one account, no VPN, and honest answers.{" "}
-              <Link href="/#how-it-works" className="underline underline-offset-2">
+              <Link href="/#how" className="underline underline-offset-2">
                 How it works
               </Link>
             </span>
@@ -115,7 +115,7 @@ export function AuthForm({
 
         <FormMessage state={state} />
 
-        <SubmitButton className="w-full" size="lg" disabled={sent && mode === "magic"} pendingText="One moment…">
+        <SubmitButton variant="money" className="w-full" size="lg" disabled={sent && mode === "magic"} pendingText="One moment…">
           {mode === "magic" ? "Send sign-in link" : variant === "login" ? "Sign in" : "Create account"}
         </SubmitButton>
       </form>

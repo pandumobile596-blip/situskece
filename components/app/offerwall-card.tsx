@@ -1,53 +1,52 @@
 import Link from "next/link";
+import { Clock3 } from "lucide-react";
+import { ART, OfferArt, type ArtKind } from "@/components/app/offer-art";
 
-/** One partner as a list row: who, what, how long, how much, open. */
-export function OfferwallRow({
+/** One partner as a tall card: picture, name, what it pays, how long it takes. */
+export function OfferwallCard({
   id,
   name,
-  blurb,
+  tagline,
   typicalTime,
   typicalReward,
-  tile,
+  art,
   ready,
 }: {
   id: string;
   name: string;
-  blurb: string;
+  tagline: string;
   typicalTime: string;
   typicalReward: string;
-  tile: { bg: string; fg: string; mark: string };
+  art: ArtKind;
   ready: boolean;
 }) {
   return (
-    <li>
-      <Link
-        href={`/earn?wall=${id}`}
-        scroll={false}
-        className="flex items-center gap-4 px-4 py-4 transition-colors hover:bg-slate-50 sm:px-5"
-      >
-        <span
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-sm font-bold"
-          style={{ background: tile.bg, color: tile.fg }}
-          aria-hidden
-        >
-          {tile.mark}
+    <Link
+      href={`/earn?wall=${id}`}
+      scroll={false}
+      className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-transform hover:-translate-y-1"
+    >
+      <div className="relative">
+        <OfferArt kind={art} className="aspect-[4/3] transition-transform duration-300 group-hover:scale-[1.03]" />
+        <span className="absolute left-3 top-3 rounded-full bg-black/35 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
+          {ART[art].label}
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold">
-            {name}
-            {!ready && <span className="ml-2 text-xs font-normal text-amber-700">Not set up (admin only)</span>}
-          </p>
-          <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{blurb}</p>
-          <p className="num mt-1 text-sm text-slate-500 sm:hidden">
-            {typicalTime} · <span className="font-medium text-brand">{typicalReward}</span>
-          </p>
+        {!ready && (
+          <span className="absolute right-3 top-3 rounded-full bg-pending px-2.5 py-1 text-xs font-semibold text-black">
+            Admin only · not set up
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-4">
+        <p className="heading text-lg leading-tight">{name}</p>
+        <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">{tagline}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pt-4">
+          <span className="num whitespace-nowrap rounded-full bg-lime px-3 py-1.5 text-sm font-bold text-lime-ink">{typicalReward}</span>
+          <span className="num flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
+            <Clock3 className="size-3.5" aria-hidden /> {typicalTime}
+          </span>
         </div>
-        <div className="hidden w-36 shrink-0 text-right text-sm sm:block">
-          <p className="num font-semibold text-brand">{typicalReward}</p>
-          <p className="text-slate-500">{typicalTime}</p>
-        </div>
-        <span className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium">Open</span>
-      </Link>
-    </li>
+      </div>
+    </Link>
   );
 }

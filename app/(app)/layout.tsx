@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LogOut, ShieldAlert } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { BottomNav, SideNav } from "@/components/app/nav";
+import { BottomNav, TopNav } from "@/components/app/nav";
 import { SetupNotice } from "@/components/app/setup-notice";
 import { signOut } from "@/app/actions/auth";
 import { getAppSettings, requireSession } from "@/lib/auth";
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   if (!isSupabaseConfigured()) {
     return (
-      <div className="p-6">
+      <div className="app-dark min-h-dvh p-6">
         <SetupNotice />
       </div>
     );
@@ -22,62 +22,53 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   const [{ profile }, settings] = await Promise.all([requireSession(), getAppSettings()]);
   const available = formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd));
+  const isAdmin = profile.role === "admin";
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[240px_1fr]">
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-border bg-card px-3 py-5 md:flex">
-        <div className="px-3">
-          <Logo href="/earn" />
-        </div>
-        <Link
-          href="/cashout"
-          className="mx-1 mt-6 flex items-center justify-between rounded-lg bg-brand-soft px-4 py-3 transition-colors hover:bg-emerald-100"
-        >
-          <span className="text-sm font-medium text-brand-ink/80">Balance</span>
-          <span className="num text-lg font-semibold text-brand-ink">{available}</span>
-        </Link>
-        <div className="mt-5 flex-1">
-          <SideNav isAdmin={profile.role === "admin"} />
-        </div>
-        <div className="border-t border-border px-2 pt-4">
-          <p className="truncate text-xs text-muted-foreground" title={profile.email}>
-            {profile.email}
-          </p>
-          <form action={signOut}>
-            <button className="mt-2 inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-foreground">
-              <LogOut className="size-4" aria-hidden /> Log out
-            </button>
-          </form>
-        </div>
-      </aside>
-
-      <div className="min-w-0">
-        {/* Mobile top bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-card/95 px-4 backdrop-blur md:hidden">
-          <Logo href="/earn" />
+    <div className="app-dark min-h-dvh">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[72px] md:px-6">
+          <div className="flex items-center gap-6">
+            <Logo href="/earn" />
+            <TopNav isAdmin={isAdmin} />
+          </div>
           <div className="flex items-center gap-2">
-            {profile.role === "admin" && (
-              <Link href="/admin" className="rounded-full border border-border px-2.5 py-1 text-xs font-medium">
+            {isAdmin && (
+              <Link href="/admin" className="rounded-full border border-border px-3 py-1 text-xs font-semibold md:hidden">
                 Admin
               </Link>
             )}
-            <Link href="/cashout" className="num rounded-lg bg-brand-soft px-3 py-1 text-sm font-semibold text-brand-ink">
+            <Link
+              href="/cashout"
+              className="num flex items-center gap-2 rounded-full border border-money/40 bg-money-soft px-4 py-1.5 font-bold text-money transition-colors hover:bg-money/20"
+              title="Ready to cash out"
+            >
               {available}
             </Link>
+            <form action={signOut} className="hidden md:block">
+              <button
+                className="flex size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-raised hover:text-foreground"
+                aria-label="Log out"
+                title="Log out"
+              >
+                <LogOut className="size-[18px]" aria-hidden />
+              </button>
+            </form>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {profile.is_flagged && (
-          <div className="flex items-start gap-2 border-b border-amber-200 bg-pending-soft px-4 py-2.5 text-sm text-pending md:px-8">
+      {profile.is_flagged && (
+        <div className="border-b border-pending/30 bg-pending-soft text-sm text-pending">
+          <p className="mx-auto flex max-w-6xl items-start gap-2 px-4 py-2.5 md:px-6">
             <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
             We&apos;re taking a closer look at your account. You can keep earning. New points stay pending until
             we&apos;re done, usually within a few days.
-          </div>
-        )}
+          </p>
+        </div>
+      )}
 
-        <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 md:px-8 md:pb-12 md:pt-10">{children}</main>
-      </div>
+      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 md:px-6 md:pb-16 md:pt-10">{children}</main>
 
       <BottomNav />
     </div>

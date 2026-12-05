@@ -33,11 +33,11 @@ export default async function CashoutPage() {
       <PageHeader title="Cash out" description="Straight to PayPal. No fee from us." />
 
       <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-        <Card className="rounded-xl">
+        <Card className="rounded-3xl border-0">
           <CardHeader className="p-6 pb-0">
-            <CardTitle className="text-sm font-medium text-slate-500">You have</CardTitle>
+            <CardTitle className="font-sans text-base font-semibold text-muted-foreground">Ready to cash out</CardTitle>
             <CardDescription>
-              <span className="num block text-3xl font-semibold tracking-tight text-foreground">
+              <span className="num heading block text-5xl text-money sm:text-6xl">
                 {formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd))}
               </span>
               <span className="num">{formatPoints(profile.available_points)} points ready to cash out</span>
@@ -55,7 +55,7 @@ export default async function CashoutPage() {
             )}
 
             {!reached && !inFlight && (
-              <div className="rounded-2xl bg-slate-100 p-4">
+              <div className="rounded-2xl bg-raised p-4">
                 <p className="num text-sm">
                   <span className="font-semibold">
                     {formatUsd(pointsToUsd(profile.available_points, settings.pointsPerUsd))}
@@ -66,11 +66,11 @@ export default async function CashoutPage() {
                   </span>
                 </p>
                 <Progress
-                  className="mt-2.5 bg-white"
-                  barClassName="bg-brand"
+                  className="mt-2.5 bg-background"
+                  barClassName="bg-lime"
                   value={(profile.available_points / settings.minCashoutPoints) * 100}
                 />
-                <p className="num mt-2 text-xs text-slate-600">
+                <p className="num mt-2 text-xs text-muted-foreground">
                   {formatPoints(settings.minCashoutPoints - profile.available_points)} more points to go.
                   {profile.pending_points > 0 && ` ${formatPoints(profile.pending_points)} pending points will help.`}
                 </p>
@@ -87,14 +87,14 @@ export default async function CashoutPage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit rounded-xl">
+        <Card className="h-fit rounded-3xl border-0">
           <CardHeader className="p-6 pb-0">
             <CardTitle className="flex items-center gap-2">
-              <Info className="size-4 text-slate-500" aria-hidden /> Good to know
+              <Info className="size-4 text-muted-foreground" aria-hidden /> Good to know
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6">
-            <ul className="space-y-4 text-sm text-slate-600">
+            <ul className="space-y-4 text-sm text-muted-foreground">
               <li>
                 <span className="block font-semibold text-foreground">Arrives in 24 to 72 hours</span>
                 A person checks each request, then we send them in batches. Weekends can be slower.
@@ -117,10 +117,10 @@ export default async function CashoutPage() {
       </div>
 
       <section aria-labelledby="history-heading">
-        <h2 id="history-heading" className="text-lg font-semibold">
+        <h2 id="history-heading" className="heading text-2xl">
           Past cashouts
         </h2>
-        <Card className="mt-4 overflow-hidden rounded-xl">
+        <Card className="mt-4 overflow-hidden rounded-3xl border-0">
           {list.length === 0 ? (
             <p className="p-5 text-sm text-muted-foreground">No cashouts yet.</p>
           ) : (
@@ -136,12 +136,12 @@ export default async function CashoutPage() {
               <TableBody>
                 {list.map((w) => (
                   <TableRow key={w.id}>
-                    <TableCell className="whitespace-nowrap text-slate-600">{formatDateTime(w.created_at)}</TableCell>
+                    <TableCell className="whitespace-nowrap text-muted-foreground">{formatDateTime(w.created_at)}</TableCell>
                     <TableCell className="num text-right">
                       <div className="font-semibold">{formatUsd(w.amount_usd)}</div>
                       <div className="text-xs text-muted-foreground">{formatPoints(w.points)} pts</div>
                     </TableCell>
-                    <TableCell className="hidden max-w-[200px] truncate text-slate-600 sm:table-cell">{w.paypal_email}</TableCell>
+                    <TableCell className="hidden max-w-[200px] truncate text-muted-foreground sm:table-cell">{w.paypal_email}</TableCell>
                     <TableCell>
                       <WithdrawalStatusBadge status={w.status} />
                       {w.status === "paid" && w.processed_at && (

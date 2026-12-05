@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Onest } from "next/font/google";
 import { APP_NAME } from "@/lib/config";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Body: friendly, round-ish, easy at small sizes.
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"] });
+// Display: one variable family, squeezed with the width axis for poster headlines.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: { default: `${APP_NAME} · Get paid for surveys and games`, template: `%s · ${APP_NAME}` },
@@ -13,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F9FA",
+  themeColor: "#0D0F1C",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${onest.variable} ${archivo.variable}`}>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );

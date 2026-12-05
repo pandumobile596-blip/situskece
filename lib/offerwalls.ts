@@ -13,8 +13,8 @@ export interface OfferwallPlacement {
   blurb: string;
   typicalTime: string;
   typicalReward: string;
-  /** Tile colour + monogram, so tiles are recognisable without partner logos. */
-  tile: { bg: string; fg: string; mark: string };
+  /** Which artwork the card uses (colour + icon per kind of task). */
+  art: "surveys" | "games" | "apps";
   /** Env vars needed to render the wall (shown to admins only). */
   requiredEnv: string[];
   /** Null when not configured. */
@@ -55,9 +55,9 @@ export function getOfferwalls(userId: string, email?: string): OfferwallPlacemen
       section: "surveys",
       tagline: "Surveys",
       blurb: "Short surveys matched to your profile. If one ends early, you just weren't the right fit. Try the next.",
-      typicalTime: "5 to 20 min",
+      typicalTime: "5–20 min",
       typicalReward: "Up to 250 pts",
-      tile: { bg: "#0F172A", fg: "#3DDC97", mark: "CPX" },
+      art: "surveys",
       requiredEnv: ["NEXT_PUBLIC_CPX_APP_ID", "CPX_SECURE_HASH"],
       url: cpxUrl,
     },
@@ -67,9 +67,9 @@ export function getOfferwalls(userId: string, email?: string): OfferwallPlacemen
       section: "offers",
       tagline: "Games, apps & surveys",
       blurb: "Play a game to a certain level or try an app. Each offer lists exactly what you need to do to get paid.",
-      typicalTime: "10 min to a few days",
+      typicalTime: "10 min – days",
       typicalReward: "Up to 5,000 pts",
-      tile: { bg: "#E3FBEF", fg: "#052E1C", mark: "BL" },
+      art: "games",
       requiredEnv: ["NEXT_PUBLIC_BITLABS_UID"],
       url: bitlabsUrl,
     },

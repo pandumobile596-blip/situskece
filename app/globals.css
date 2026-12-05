@@ -1,37 +1,68 @@
 @import "tailwindcss";
 
 /*
- * Palette: light fintech surface, slate ink, emerald for money that's yours,
- * amber for money that's still verifying. No gradients.
+ * Two moods, one brand.
+ *   Light  (landing, admin): warm paper, forest ink, lime for the one action.
+ *   Dark   (.app-dark — the signed-in app): deep navy, lime for money you have,
+ *          amber for money that is still on its way.
+ * Lime is never used for text on light backgrounds (too pale); use --money there.
  */
 :root {
-  --background: #f8f9fa;
-  --foreground: #0f172a;
+  --background: #f4f5ef;
+  --foreground: #13250f;
   --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
-  --ring: #0f172a;
-  --primary: #0f172a;
+  --card-foreground: #13250f;
+  --raised: #fbfbf8;
+  --muted: #eaece3;
+  --muted-foreground: #5a6455;
+  --border: #dde1d5;
+  --input: #cdd3c5;
+  --ring: #13250f;
+  --primary: #13250f;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --money: #059669;
-  --money-strong: #047857;
-  --money-soft: #ecfdf5;
-  --pending: #b45309;
-  --pending-soft: #fffbeb;
-  --destructive: #dc2626;
-  --destructive-soft: #fef2f2;
-  /* One green. White text on it is 5.5:1. */
-  --brand: #047857;
-  --brand-hover: #065f46;
-  --brand-ink: #065f46;
-  --brand-soft: #ecfdf5;
-  --brand-line: #a7f3d0;
-  --radius: 0.625rem;
+  --secondary: #eaece3;
+  --secondary-foreground: #13250f;
+
+  --lime: #b5f06a;
+  --lime-hover: #a5e457;
+  --lime-ink: #13250f;
+  --forest: #13250f;
+
+  --money: #2f7a12;
+  --money-soft: #eef9dd;
+  --pending: #a15c00;
+  --pending-soft: #fff4dc;
+  --destructive: #d23a2f;
+  --destructive-soft: #fdecea;
+  --radius: 1rem;
+}
+
+.app-dark {
+  --background: #0d0f1c;
+  --foreground: #f2f4ff;
+  --card: #161a2c;
+  --card-foreground: #f2f4ff;
+  --raised: #1d2238;
+  --muted: #1d2238;
+  --muted-foreground: #959bba;
+  --border: #252a44;
+  --input: #2c3250;
+  --ring: #b5f06a;
+  --primary: #f2f4ff;
+  --primary-foreground: #0d0f1c;
+  --secondary: #1d2238;
+  --secondary-foreground: #f2f4ff;
+
+  --money: #b5f06a;
+  --money-soft: rgba(181, 240, 106, 0.12);
+  --pending: #ffc65c;
+  --pending-soft: rgba(255, 198, 92, 0.12);
+  --destructive: #ff7a6e;
+  --destructive-soft: rgba(255, 122, 110, 0.12);
+
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -39,6 +70,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-raised: var(--raised);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -48,25 +80,28 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-lime: var(--lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-lime-ink: var(--lime-ink);
+  --color-forest: var(--forest);
   --color-money: var(--money);
-  --color-money-strong: var(--money-strong);
   --color-money-soft: var(--money-soft);
   --color-pending: var(--pending);
   --color-pending-soft: var(--pending-soft);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
-  --color-brand: var(--brand);
-  --color-brand-hover: var(--brand-hover);
-  --color-brand-ink: var(--brand-ink);
-  --color-brand-soft: var(--brand-soft);
-  --color-brand-line: var(--brand-line);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Old names kept so admin screens keep working. */
+  --color-brand: var(--money);
+  --color-brand-soft: var(--money-soft);
+  --color-money-strong: var(--money);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --animate-ticker: ticker 40s linear infinite;
+  --radius-2xl: calc(var(--radius) + 8px);
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-onest), ui-sans-serif, sans-serif;
+  --animate-ticker: ticker 45s linear infinite;
 
   @keyframes ticker {
     from { transform: translateX(0); }
@@ -84,7 +119,6 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
   }
   :focus-visible {
@@ -96,6 +130,23 @@
 @utility num {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
+}
+
+/* Big poster headlines: heavy and narrow, set tight. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 72%;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Section and card titles: same family, normal width, less shouty. */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {
