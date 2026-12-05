@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 export type ArtKind = "surveys" | "games" | "apps";
 
-/** One colour pair per kind of task, so people learn "purple = surveys" without reading. */
+/** Monochrome: each kind gets its own shade and icon, so cards are told apart without colour. */
 export const ART: Record<ArtKind, { from: string; to: string; Icon: LucideIcon; label: string }> = {
-  surveys: { from: "#8A6BFF", to: "#4C36D9", Icon: ClipboardList, label: "Surveys" },
-  games: { from: "#FF9A4D", to: "#F2477E", Icon: Gamepad2, label: "Games" },
-  apps: { from: "#2BD1B6", to: "#2A7DE1", Icon: Smartphone, label: "Apps" },
+  surveys: { from: "#3A3A3F", to: "#141416", Icon: ClipboardList, label: "Surveys" },
+  games: { from: "#58585E", to: "#202023", Icon: Gamepad2, label: "Games" },
+  apps: { from: "#2B2B2F", to: "#0C0C0D", Icon: Smartphone, label: "Apps" },
 };
 
 /** Gradient panel with a big icon. Decorative; the card text carries the meaning. */
@@ -29,16 +29,16 @@ export function OfferArt({
       style={{ background: `linear-gradient(150deg, ${from}, ${to})` }}
     >
       {/* Two soft rings so the panel isn't a flat swatch. */}
-      <span className="absolute -right-8 -top-8 size-32 rounded-full border-[14px] border-white/10" />
-      <span className="absolute -bottom-10 -left-6 size-28 rounded-full bg-white/10" />
+      <span className="absolute -right-8 -top-8 size-32 rounded-full border-[14px] border-white/[0.07]" />
+      <span className="absolute -bottom-10 -left-6 size-28 rounded-full bg-white/[0.06]" />
       <span className="absolute inset-0 flex items-center justify-center">
         <span
           className={cn(
-            "flex rotate-[-6deg] items-center justify-center bg-white/95 shadow-lg shadow-black/20",
+            "flex rotate-[-6deg] items-center justify-center bg-white shadow-lg shadow-black/40",
             compact ? "size-10 rounded-xl" : "size-16 rounded-2xl",
           )}
         >
-          <Icon className={compact ? "size-5" : "size-8"} style={{ color: to }} strokeWidth={2.2} />
+          <Icon className={compact ? "size-5" : "size-8"} style={{ color: "#0B0B0C" }} strokeWidth={2.2} />
         </span>
       </span>
     </div>

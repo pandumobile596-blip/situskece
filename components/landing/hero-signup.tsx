@@ -16,11 +16,11 @@ export function HeroSignup() {
         required
         autoComplete="email"
         placeholder="Your email"
-        className="h-12 min-w-0 flex-1 rounded-full bg-transparent px-5 text-base text-forest outline-none placeholder:text-forest/45"
+        className="h-12 min-w-0 flex-1 rounded-full bg-transparent px-5 text-base text-[#0b0b0c] outline-none placeholder:text-[#0b0b0c]/45"
       />
       <button
         type="submit"
-        className="h-12 rounded-full bg-forest px-7 text-base font-semibold text-lime transition-opacity hover:opacity-90"
+        className="h-12 rounded-full bg-[#0b0b0c] px-7 text-base font-semibold text-white transition-opacity hover:opacity-90"
       >
         Sign up free
       </button>

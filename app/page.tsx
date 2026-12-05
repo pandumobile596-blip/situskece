@@ -89,9 +89,9 @@ export default async function LandingPage() {
         </div>
       </header>
 
-      {/* Hero: lime block, poster headline, the real app on the right */}
+      {/* Hero: black block, poster headline, the real app on the right */}
       <section className="px-3 sm:px-4">
-        <div className="mx-auto grid max-w-[88rem] gap-10 overflow-hidden rounded-[2rem] bg-lime px-5 pb-10 pt-12 text-forest sm:px-10 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-6 lg:px-14 lg:pb-14">
+        <div className="mx-auto grid max-w-[88rem] gap-10 overflow-hidden rounded-[2rem] bg-[#0b0b0c] px-5 pb-10 pt-12 text-white sm:px-10 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-6 lg:px-14 lg:pb-14">
           <div>
             <h1 className="display text-[clamp(3.4rem,10vw,7.5rem)]">
               Get paid
@@ -106,7 +106,7 @@ export default async function LandingPage() {
               {session ? (
                 <Link
                   href="/earn"
-                  className="inline-flex h-14 items-center gap-2 rounded-full bg-forest px-8 text-base font-semibold text-lime hover:opacity-90"
+                  className="inline-flex h-14 items-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#0b0b0c] hover:opacity-90"
                 >
                   Go to my tasks <ArrowRight className="size-5" aria-hidden />
                 </Link>
@@ -137,7 +137,7 @@ export default async function LandingPage() {
         <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="rounded-3xl bg-card p-6">
-              <span className="num heading flex size-11 items-center justify-center rounded-full bg-forest text-lg text-lime">
+              <span className="num heading flex size-11 items-center justify-center rounded-full bg-[#0b0b0c] text-lg text-white">
                 {i + 1}
               </span>
               <p className="heading mt-6 text-2xl">{s.title}</p>
@@ -148,7 +148,7 @@ export default async function LandingPage() {
       </section>
 
       {/* Task types */}
-      <section id="tasks" className="scroll-mt-20 bg-[#0d0f1c] text-white">
+      <section id="tasks" className="scroll-mt-20 bg-[#0b0b0c] text-white">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="display text-5xl sm:text-6xl">Three ways to earn</h2>
@@ -156,12 +156,12 @@ export default async function LandingPage() {
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {tasks.map((t) => (
-              <article key={t.kind} className="overflow-hidden rounded-3xl bg-[#161a2c]">
+              <article key={t.kind} className="overflow-hidden rounded-3xl bg-[#18181b]">
                 <OfferArt kind={t.kind} className="aspect-[16/10]" />
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="heading text-2xl">{t.title}</h3>
-                    <span className="num rounded-full bg-lime px-3 py-1 text-sm font-bold text-forest">{t.pay}</span>
+                    <span className="num rounded-full bg-white px-3 py-1 text-sm font-bold text-[#0b0b0c]">{t.pay}</span>
                   </div>
                   <p className="num mt-1 flex items-center gap-1.5 text-sm text-white/60">
                     <Clock3 className="size-3.5" aria-hidden /> {t.time}
@@ -227,12 +227,12 @@ export default async function LandingPage() {
 
       {/* Closing CTA + footer */}
       <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
-        <div className="mx-auto max-w-[88rem] rounded-[2rem] bg-forest px-6 py-14 text-center text-white sm:px-10">
-          <p className="display mx-auto max-w-3xl text-5xl text-lime sm:text-7xl">Your first $5 starts here</p>
+        <div className="mx-auto max-w-[88rem] rounded-[2rem] bg-[#0b0b0c] px-6 py-14 text-center text-white sm:px-10">
+          <p className="display mx-auto max-w-3xl text-5xl sm:text-7xl">Your first $5 starts here</p>
           <p className="mx-auto mt-4 max-w-md text-white/75">Sign up takes about a minute. No card, no fee.</p>
           <Link
             href={cta.href}
-            className="mt-8 inline-flex h-14 items-center gap-2 rounded-full bg-lime px-8 text-base font-semibold text-forest hover:bg-lime-hover"
+            className="mt-8 inline-flex h-14 items-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#0b0b0c] hover:bg-white/90"
           >
             {cta.label} <ArrowRight className="size-5" aria-hidden />
           </Link>
@@ -257,7 +257,7 @@ function AppPreview() {
   ];
   return (
     <figure className="relative mx-auto w-full max-w-[460px] lg:rotate-[2deg]">
-      <div className="app-dark rounded-[1.75rem] p-4 shadow-2xl shadow-forest/30 sm:p-5">
+      <div className="app-dark rounded-[1.75rem] p-4 shadow-2xl shadow-black/50 ring-1 ring-white/10 sm:p-5">
         <div className="flex items-center justify-between">
           <p className="heading text-lg">Earn</p>
           <span className="num rounded-full bg-money-soft px-3 py-1 text-sm font-bold text-money">$3.50</span>
@@ -270,7 +270,7 @@ function AppPreview() {
             </span>
           </div>
           <div className="mt-2.5 h-2.5 rounded-full bg-muted">
-            <div className="h-full w-[70%] rounded-full bg-lime" />
+            <div className="h-full w-[70%] rounded-full bg-accent" />
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -279,13 +279,13 @@ function AppPreview() {
               <OfferArt kind={c.kind} className="aspect-square" compact />
               <div className="p-2.5">
                 <p className="truncate text-xs font-semibold">{c.title}</p>
-                <p className="num mt-1.5 inline-block rounded-full bg-lime px-2 py-0.5 text-xs font-bold text-lime-ink">{c.pay}</p>
+                <p className="num mt-1.5 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-ink">{c.pay}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs font-medium text-forest/70">
+      <figcaption className="mt-3 text-center text-xs font-medium text-white/50">
         Example. Real tasks depend on your country and profile.
       </figcaption>
     </figure>

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BalanceHero } from "@/components/app/balance-hero";
+import { BadgeCheck, CalendarClock, Eye, HandCoins } from "lucide-react";
+import { GoalCard } from "@/components/app/goal-card";
 import { OfferwallCard } from "@/components/app/offerwall-card";
 import { WallSheet } from "@/components/app/wall-sheet";
 import { getAppSettings, requireSession } from "@/lib/auth";
 import { getOfferwalls } from "@/lib/offerwalls";
 import { TX_LABELS, providerName } from "@/lib/ledger";
-import { cn, formatPoints, timeAgo } from "@/lib/utils";
+import { cn, formatPoints, formatUsd, pointsToUsd, timeAgo } from "@/lib/utils";
 import type { PointTransaction } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Earn" };
@@ -16,7 +17,7 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
   const [{ profile, supabase, user }, settings] = await Promise.all([requireSession(), getAppSettings()]);
   const isAdmin = profile.role === "admin";
 
-  const [{ data: nextRelease }, { data: recent }] = await Promise.all([
+  const [{ data: nextRelease }, { data: recent }, { count: cashouts }] = await Promise.all([
     supabase
       .from("point_transactions")
       .select("release_at")
@@ -32,6 +33,11 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
       .order("created_at", { ascending: false })
       .limit(5)
       .returns<PointTransaction[]>(),
+    supabase
+      .from("withdrawals")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .neq("status", "rejected"),
   ]);
 
   // Users only see walls that work. Admins also see the ones still missing config.
@@ -39,76 +45,102 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
   const openWall = walls.find((w) => w.id === sp.wall);
   const isNew = (recent ?? []).length === 0;
 
+  const min = formatUsd(pointsToUsd(settings.minCashoutPoints, settings.pointsPerUsd)).replace(".00", "");
+  // Reasons to stay, all of them true and enforced by the app.
+  const perks = [
+    { icon: HandCoins, text: `Cash out from ${min}` },
+    { icon: BadgeCheck, text: "No fees from us" },
+    { icon: Eye, text: "Pay shown before you start" },
+    { icon: CalendarClock, text: "Points never expire" },
+  ];
+  const surveys = walls.filter((w) => w.section === "surveys");
+  const offers = walls.filter((w) => w.section === "offers");
+
   return (
-    <div className="space-y-10">
-      <h1 className="heading text-3xl sm:text-4xl">Earn</h1>
-      <BalanceHero
+    <div className="space-y-8">
+      <GoalCard
         available={profile.available_points}
         pending={profile.pending_points}
         minPoints={settings.minCashoutPoints}
         pointsPerUsd={settings.pointsPerUsd}
         holdHours={settings.pendingHoldHours}
         nextReleaseAt={nextRelease?.release_at ?? null}
-        streak={profile.daily_streak}
+        first={(cashouts ?? 0) === 0}
       />
 
+      <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+        {perks.map(({ icon: Icon, text }) => (
+          <li key={text} className="flex shrink-0 items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm font-semibold">
+            <Icon className="size-4 text-muted-foreground" aria-hidden /> {text}
+          </li>
+        ))}
+      </ul>
+
       {isNew && (
-        <section aria-labelledby="start-heading" className="rounded-3xl border border-money/30 bg-money-soft p-5 sm:p-6">
+        <section aria-labelledby="start-heading" className="rounded-3xl bg-card p-5">
           <h2 id="start-heading" className="heading text-xl">
-            New here? It&apos;s three steps.
+            How it works
           </h2>
-          <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          <ol className="mt-4 space-y-3">
             {[
               "Open a task below. Surveys are the quickest start.",
               "Finish it. Points show up as pending within minutes.",
-              `After ~${settings.pendingHoldHours}h they're ready. Cash out from ${formatPoints(settings.minCashoutPoints)} points.`,
+              `After ~${settings.pendingHoldHours}h they're yours. Cash out from ${min}.`,
             ].map((t, i) => (
-              <li key={i} className="flex gap-3">
-                <span className="num heading flex size-8 shrink-0 items-center justify-center rounded-full bg-lime text-sm text-lime-ink">
+              <li key={i} className="flex items-center gap-3">
+                <span className="num heading flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm text-accent-ink">
                   {i + 1}
                 </span>
-                <span className="text-sm leading-snug">{t}</span>
+                <span className="text-[15px] leading-snug">{t}</span>
               </li>
             ))}
           </ol>
         </section>
       )}
 
-      <section aria-labelledby="tasks-heading">
-        <div className="flex items-end justify-between gap-3">
-          <h2 id="tasks-heading" className="heading text-2xl">
-            Pick a task
-          </h2>
-          {walls.length > 0 && <p className="text-sm text-muted-foreground">Time and reward shown up front</p>}
+      {walls.length === 0 ? (
+        <div className="flex flex-col items-center rounded-3xl border border-border px-6 py-12 text-center">
+          <EmptyEyes />
+          <p className="heading mt-5 text-xl">Uh-oh, no tasks yet</p>
+          <p className="mt-1 text-muted-foreground">We&apos;re connecting our partners. Check back soon.</p>
         </div>
-
-        {walls.length === 0 ? (
-          <div className="mt-4 rounded-3xl border border-dashed border-input p-10 text-center">
-            <p className="heading text-xl">No tasks yet</p>
-            <p className="mt-1 text-muted-foreground">We&apos;re connecting our partners. Check back soon.</p>
-          </div>
-        ) : (
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {walls.map((w) => (
-              <OfferwallCard
-                key={w.id}
-                id={w.id}
-                name={w.name}
-                tagline={w.tagline}
-                typicalTime={w.typicalTime}
-                typicalReward={w.typicalReward}
-                art={w.art}
-                ready={Boolean(w.url)}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+      ) : (
+        [
+          { id: "surveys", title: "Surveys", hint: "Quick, smaller pay", items: surveys },
+          { id: "offers", title: "Games & apps", hint: "Slower, bigger pay", items: offers },
+        ]
+          .filter((g) => g.items.length > 0)
+          .map((g) => (
+            <section key={g.id} aria-labelledby={`${g.id}-heading`}>
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 id={`${g.id}-heading`} className="heading text-2xl">
+                  {g.title}
+                </h2>
+                <p className="text-sm text-muted-foreground">{g.hint}</p>
+              </div>
+              <div className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:px-0 lg:grid-cols-4">
+                {g.items.map((w) => (
+                  <div key={w.id} className="w-[46%] shrink-0 snap-start md:w-auto">
+                    <OfferwallCard
+                      id={w.id}
+                      name={w.name}
+                      tagline={w.tagline}
+                      typicalTime={w.typicalTime}
+                      typicalReward={w.typicalReward}
+                      art={w.art}
+                      ready={Boolean(w.url)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))
+      )}
 
       <section aria-labelledby="recent-heading">
         <div className="flex items-end justify-between">
           <h2 id="recent-heading" className="heading text-2xl">
-            Latest points
+            Recent points
           </h2>
           <Link href="/activity" className="text-sm font-semibold text-muted-foreground hover:text-foreground">
             See all
@@ -180,5 +212,17 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
         </WallSheet>
       )}
     </div>
+  );
+}
+
+/** Two round eyes looking at nothing. Friendlier than a warning icon for "nothing here yet". */
+function EmptyEyes() {
+  return (
+    <svg viewBox="0 0 120 48" className="h-12 w-32" aria-hidden fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+      <path d="M4 24h14M102 24h14M50 24h20" />
+      <circle cx="34" cy="24" r="17" />
+      <circle cx="86" cy="24" r="17" />
+      <path d="M34 19v8M86 19v8" />
+    </svg>
   );
 }

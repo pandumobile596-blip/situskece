@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gift, History, Shield, UserRound, Wallet } from "lucide-react";
+import { Coins, Gift, ListChecks, Shield, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { href: "/earn", label: "Earn", icon: Gift },
+  { href: "/earn", label: "Earn", icon: Coins },
+  { href: "/activity", label: "My tasks", icon: ListChecks },
   { href: "/cashout", label: "Cash out", icon: Wallet },
-  { href: "/activity", label: "History", icon: History },
-  { href: "/profile", label: "Profile", icon: UserRound },
+  { href: "/rewards", label: "Rewards", icon: Gift },
 ];
 
 function useIsActive() {
@@ -35,7 +35,7 @@ export function TopNav({ isAdmin }: { isAdmin: boolean }) {
               active && "bg-raised text-foreground",
             )}
           >
-            <Icon className={cn("size-[18px]", active && "text-money")} aria-hidden />
+            <Icon className="size-[18px]" aria-hidden />
             {label}
           </Link>
         );
@@ -61,12 +61,12 @@ export function BottomNav() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold text-muted-foreground",
+                  "flex flex-col items-center gap-1 pb-2 pt-2.5 text-xs font-semibold text-muted-foreground",
                   active && "text-foreground",
                 )}
               >
-                <span className={cn("rounded-full px-4 py-1 transition-colors", active && "bg-lime text-lime-ink")}>
-                  <Icon className="size-5" aria-hidden strokeWidth={active ? 2.4 : 2} />
+                <span className={cn("rounded-full px-5 py-1.5 transition-colors", active && "bg-accent text-accent-ink")}>
+                  <Icon className="size-[22px]" aria-hidden strokeWidth={active ? 2.4 : 1.9} />
                 </span>
                 {label}
               </Link>

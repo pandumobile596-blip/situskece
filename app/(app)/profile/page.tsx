@@ -1,44 +1,24 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { Ban, Check, LogOut } from "lucide-react";
+import Link from "next/link";
+import { Ban, Check, ChevronRight, LogOut } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
-import { CopyButton } from "@/components/app/form-bits";
 import { PageHeader } from "@/components/app/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAppSettings, requireSession } from "@/lib/auth";
-import { formatDate, formatPoints } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Profile" };
 
-async function siteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  const h = await headers();
-  const host = h.get("host") ?? "localhost:3000";
-  return `${host.startsWith("localhost") ? "http" : "https"}://${host}`;
-}
-
 export default async function ProfilePage() {
-  const [{ profile, supabase, user }, settings] = await Promise.all([requireSession(), getAppSettings()]);
-
-  const [{ data: referralCount }, { data: bonusRows }] = await Promise.all([
-    supabase.rpc("my_referral_count"),
-    supabase
-      .from("point_transactions")
-      .select("points, status")
-      .eq("user_id", user.id)
-      .eq("type", "referral_bonus")
-      .neq("status", "reversed"),
-  ]);
-  const referralEarned = (bonusRows ?? []).reduce((sum, r) => sum + Number(r.points), 0);
-  const link = `${await siteUrl()}/signup?ref=${profile.referral_code}`;
+  const [{ profile }, settings] = await Promise.all([requireSession(), getAppSettings()]);
 
   return (
     <div className="space-y-6">
       <PageHeader title="Profile" />
 
-      <Card>
+      <Card className="rounded-3xl border-0">
         <CardHeader>
           <CardTitle>Account</CardTitle>
         </CardHeader>
@@ -65,41 +45,18 @@ export default async function ProfilePage() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-xl">Invite friends, get {settings.referralBonusPercent}% of what they earn</CardTitle>
-          <CardDescription>
-            Your bonus comes from us, not out of their points. They keep everything they earn.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              readOnly
-              value={link}
-              aria-label="Your referral link"
-              className="h-12 flex-1 truncate rounded-full border border-border bg-raised px-5 font-mono text-sm"
-            />
-            <CopyButton value={link} label="Copy link" />
-          </div>
-          <div className="grid grid-cols-3 gap-2 text-sm">
-            <div className="rounded-2xl bg-raised px-4 py-3">
-              <p className="text-xs text-muted-foreground">Your code</p>
-              <p className="mt-0.5 font-mono font-semibold">{profile.referral_code}</p>
-            </div>
-            <div className="rounded-2xl bg-raised px-4 py-3">
-              <p className="text-xs text-muted-foreground">Friends joined</p>
-              <p className="num mt-0.5 font-semibold">{Number(referralCount ?? 0)}</p>
-            </div>
-            <div className="rounded-2xl bg-raised px-4 py-3">
-              <p className="text-xs text-muted-foreground">Bonus earned</p>
-              <p className="num mt-0.5 font-semibold text-money-strong">{formatPoints(referralEarned)} pts</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <Link
+        href="/rewards"
+        className="flex items-center justify-between gap-3 rounded-3xl bg-accent p-5 text-accent-ink"
+      >
+        <span>
+          <span className="heading block text-xl">Invite friends, get {settings.referralBonusPercent}%</span>
+          <span className="text-sm opacity-70">Your code {profile.referral_code}</span>
+        </span>
+        <ChevronRight className="size-5" aria-hidden />
+      </Link>
 
-      <Card>
+      <Card className="rounded-3xl border-0">
         <CardHeader>
           <CardTitle>House rules</CardTitle>
           <CardDescription>
@@ -132,7 +89,7 @@ export default async function ProfilePage() {
             ))}
           </ul>
           <p className="text-muted-foreground sm:col-span-2">
-            If a partner cancels a task, you&apos;ll see it in Activity. A few cancellations happen to everyone. A lot of
+            If a partner cancels a task, you&apos;ll see it in My tasks. A few cancellations happen to everyone. A lot of
             them and we&apos;ll look at the account before paying out.
           </p>
         </CardContent>

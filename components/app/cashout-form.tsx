@@ -13,15 +13,18 @@ export function CashoutForm({
   pointsPerUsd,
   defaultEmail,
   hasPending,
+  initialPoints,
 }: {
   available: number;
   minPoints: number;
   pointsPerUsd: number;
   defaultEmail: string;
   hasPending: boolean;
+  /** Pre-filled amount, e.g. from a tapped PayPal card. */
+  initialPoints?: number;
 }) {
   const [state, action] = useActionState(requestCashout, null);
-  const [points, setPoints] = useState(String(available >= minPoints ? available : minPoints));
+  const [points, setPoints] = useState(String(initialPoints ?? (available >= minPoints ? available : minPoints)));
   const n = Number.parseInt(points, 10) || 0;
   const canCashOut = available >= minPoints && !hasPending;
   const tooLow = n > 0 && n < minPoints;
@@ -48,7 +51,7 @@ export function CashoutForm({
           <Label htmlFor="points">Points to cash out</Label>
           <button
             type="button"
-            className="text-xs font-medium text-money-strong hover:underline disabled:opacity-50"
+            className="text-xs font-semibold underline-offset-2 hover:underline disabled:opacity-50"
             onClick={() => setPoints(String(available))}
             disabled={!canCashOut}
           >

@@ -30,7 +30,7 @@ export function isSupabaseConfigured() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
-export const PROTECTED_PREFIXES = ["/earn", "/cashout", "/activity", "/profile", "/admin"];
+export const PROTECTED_PREFIXES = ["/earn", "/cashout", "/activity", "/rewards", "/profile", "/admin"];
 export const AUTH_PAGES = ["/login", "/signup"];
 
 /** First-touch attribution cookies set by the proxy. */

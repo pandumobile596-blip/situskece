@@ -27,7 +27,7 @@ export function PointsCalculator({ pointsPerUsd, minPoints }: { pointsPerUsd: nu
           </span>
         </label>
         <ArrowRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-        <div className="flex-1 rounded-2xl bg-lime px-4 py-3 text-lime-ink">
+        <div className="flex-1 rounded-2xl bg-accent px-4 py-3 text-accent-ink">
           <span className="text-sm opacity-70">You get</span>
           <p className="num heading text-3xl">{formatUsd(pointsToUsd(points, pointsPerUsd))}</p>
         </div>

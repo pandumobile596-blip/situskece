@@ -8,7 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(0,560px)]">
       {/* Left: what you get, in one glance (desktop only) */}
-      <aside className="m-3 hidden flex-col justify-between rounded-[2rem] bg-lime p-10 text-forest lg:flex">
+      <aside className="m-3 hidden flex-col justify-between rounded-[2rem] bg-[#0b0b0c] p-10 text-white lg:flex">
         <Logo />
         <div>
           <p className="display text-[clamp(3.5rem,6vw,6rem)]">

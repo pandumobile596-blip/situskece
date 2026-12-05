@@ -10,7 +10,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:opacity-90",
         // The one money action on a screen (sign up, cash out, start earning).
-        money: "bg-lime text-lime-ink hover:bg-lime-hover",
+        money: "bg-accent text-accent-ink hover:bg-accent-hover",
         outline: "border border-input bg-transparent text-foreground hover:bg-muted",
         secondary: "bg-muted text-foreground hover:bg-raised",
         ghost: "text-foreground/80 hover:bg-muted hover:text-foreground",

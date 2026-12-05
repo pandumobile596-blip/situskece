@@ -1,64 +1,66 @@
 @import "tailwindcss";
 
 /*
- * Two moods, one brand.
- *   Light  (landing, admin): warm paper, forest ink, lime for the one action.
- *   Dark   (.app-dark — the signed-in app): deep navy, lime for money you have,
- *          amber for money that is still on its way.
- * Lime is never used for text on light backgrounds (too pale); use --money there.
+ * Monochrome. Black, white and greys only; contrast and weight do the work.
+ *   Light (landing, admin): paper white, ink black. Accent = black.
+ *   Dark  (.app-dark, the signed-in app): near-black, white text. Accent = white.
+ * The only colour left is red, and only for errors.
  */
 :root {
-  --background: #f4f5ef;
-  --foreground: #13250f;
+  --background: #f3f3f1;
+  --foreground: #0b0b0c;
   --card: #ffffff;
-  --card-foreground: #13250f;
-  --raised: #fbfbf8;
-  --muted: #eaece3;
-  --muted-foreground: #5a6455;
-  --border: #dde1d5;
-  --input: #cdd3c5;
-  --ring: #13250f;
-  --primary: #13250f;
+  --card-foreground: #0b0b0c;
+  --raised: #f7f7f6;
+  --muted: #e9e9e6;
+  --muted-foreground: #5f5f63;
+  --border: #e0e0dc;
+  --input: #cfcfcb;
+  --ring: #0b0b0c;
+  --primary: #0b0b0c;
   --primary-foreground: #ffffff;
-  --secondary: #eaece3;
-  --secondary-foreground: #13250f;
+  --secondary: #e9e9e6;
+  --secondary-foreground: #0b0b0c;
 
-  --lime: #b5f06a;
-  --lime-hover: #a5e457;
-  --lime-ink: #13250f;
-  --forest: #13250f;
+  --accent: #0b0b0c;
+  --accent-hover: #2a2a2d;
+  --accent-ink: #ffffff;
 
-  --money: #2f7a12;
-  --money-soft: #eef9dd;
-  --pending: #a15c00;
-  --pending-soft: #fff4dc;
-  --destructive: #d23a2f;
-  --destructive-soft: #fdecea;
+  --money: #0b0b0c;
+  --money-soft: #ececea;
+  --pending: #6b6b70;
+  --pending-soft: #ececea;
+  --destructive: #c93a30;
+  --destructive-soft: #fbeceb;
   --radius: 1rem;
 }
 
 .app-dark {
-  --background: #0d0f1c;
-  --foreground: #f2f4ff;
-  --card: #161a2c;
-  --card-foreground: #f2f4ff;
-  --raised: #1d2238;
-  --muted: #1d2238;
-  --muted-foreground: #959bba;
-  --border: #252a44;
-  --input: #2c3250;
-  --ring: #b5f06a;
-  --primary: #f2f4ff;
-  --primary-foreground: #0d0f1c;
-  --secondary: #1d2238;
-  --secondary-foreground: #f2f4ff;
+  --background: #0a0a0b;
+  --foreground: #f5f5f4;
+  --card: #161618;
+  --card-foreground: #f5f5f4;
+  --raised: #1f1f22;
+  --muted: #232326;
+  --muted-foreground: #9a9a9f;
+  --border: #29292d;
+  --input: #34343a;
+  --ring: #f5f5f4;
+  --primary: #f5f5f4;
+  --primary-foreground: #0a0a0b;
+  --secondary: #1f1f22;
+  --secondary-foreground: #f5f5f4;
 
-  --money: #b5f06a;
-  --money-soft: rgba(181, 240, 106, 0.12);
-  --pending: #ffc65c;
-  --pending-soft: rgba(255, 198, 92, 0.12);
-  --destructive: #ff7a6e;
-  --destructive-soft: rgba(255, 122, 110, 0.12);
+  --accent: #f5f5f4;
+  --accent-hover: #dcdcda;
+  --accent-ink: #0a0a0b;
+
+  --money: #ffffff;
+  --money-soft: rgba(255, 255, 255, 0.08);
+  --pending: #a8a8ad;
+  --pending-soft: rgba(255, 255, 255, 0.06);
+  --destructive: #ff8a80;
+  --destructive-soft: rgba(255, 138, 128, 0.12);
 
   color-scheme: dark;
   background: var(--background);
@@ -80,10 +82,9 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-lime: var(--lime);
-  --color-lime-hover: var(--lime-hover);
-  --color-lime-ink: var(--lime-ink);
-  --color-forest: var(--forest);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
   --color-money: var(--money);
   --color-money-soft: var(--money-soft);
   --color-pending: var(--pending);

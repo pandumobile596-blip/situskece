@@ -41,7 +41,7 @@ export function OfferwallCard({
         <p className="heading text-lg leading-tight">{name}</p>
         <p className="mt-0.5 line-clamp-1 text-sm text-muted-foreground">{tagline}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pt-4">
-          <span className="num whitespace-nowrap rounded-full bg-lime px-3 py-1.5 text-sm font-bold text-lime-ink">{typicalReward}</span>
+          <span className="num whitespace-nowrap rounded-full bg-accent px-3 py-1.5 text-sm font-bold text-accent-ink">{typicalReward}</span>
           <span className="num flex items-center gap-1 whitespace-nowrap text-xs text-muted-foreground">
             <Clock3 className="size-3.5" aria-hidden /> {typicalTime}
           </span>
