@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, CalendarClock, Eye, HandCoins } from "lucide-react";
 import { GoalCard } from "@/components/app/goal-card";
@@ -99,10 +100,17 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
       )}
 
       {walls.length === 0 ? (
-        <div className="flex flex-col items-center rounded-3xl border border-border px-6 py-12 text-center">
-          <EmptyEyes />
-          <p className="heading mt-5 text-xl">Uh-oh, no tasks yet</p>
-          <p className="mt-1 text-muted-foreground">We&apos;re connecting our partners. Check back soon.</p>
+        <div className="flex flex-col items-center overflow-hidden rounded-3xl border border-border px-6 pb-10 text-center">
+          <Image
+            src="/img/sad-cat.webp"
+            alt="A sad cat with a tear in its eye"
+            width={560}
+            height={418}
+            className="-mb-6 w-full max-w-[340px]"
+            priority={false}
+          />
+          <p className="heading relative text-xl">Uh-oh, no tasks yet</p>
+          <p className="relative mt-1 text-muted-foreground">We&apos;re connecting our partners. Check back soon.</p>
         </div>
       ) : (
         [
@@ -215,14 +223,3 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
   );
 }
 
-/** Two round eyes looking at nothing. Friendlier than a warning icon for "nothing here yet". */
-function EmptyEyes() {
-  return (
-    <svg viewBox="0 0 120 48" className="h-12 w-32" aria-hidden fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
-      <path d="M4 24h14M102 24h14M50 24h20" />
-      <circle cx="34" cy="24" r="17" />
-      <circle cx="86" cy="24" r="17" />
-      <path d="M34 19v8M86 19v8" />
-    </svg>
-  );
-}
