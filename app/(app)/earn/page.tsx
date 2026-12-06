@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, CalendarClock, Eye, HandCoins } from "lucide-react";
 import { GoalCard } from "@/components/app/goal-card";
+import { SadCat } from "@/components/app/sad-cat";
 import { OfferwallCard } from "@/components/app/offerwall-card";
 import { WallSheet } from "@/components/app/wall-sheet";
 import { getAppSettings, requireSession } from "@/lib/auth";
@@ -101,14 +101,7 @@ export default async function EarnPage({ searchParams }: { searchParams: Promise
 
       {walls.length === 0 ? (
         <div className="flex flex-col items-center overflow-hidden rounded-3xl border border-border px-6 pb-10 text-center">
-          <Image
-            src="/img/sad-cat.webp"
-            alt="A sad cat with a tear in its eye"
-            width={560}
-            height={418}
-            className="-mb-6 w-full max-w-[340px]"
-            priority={false}
-          />
+          <SadCat className="-mb-6" />
           <p className="heading relative text-xl">Uh-oh, no tasks yet</p>
           <p className="relative mt-1 text-muted-foreground">We&apos;re connecting our partners. Check back soon.</p>
         </div>
